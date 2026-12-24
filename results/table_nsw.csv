@@ -1,0 +1,23 @@
+source,n1,n0,method,estimate,benchmark,error,lo,hi
+cps_controls,146.0,281.0,naive,1366.0,1897.0,-531.0,-1309.0,270.0
+cps_controls,146.0,281.0,linear|none,802.0,1897.0,-1095.0,-2312.0,-145.0
+cps_controls,146.0,281.0,linear|instance,924.0,1897.0,-973.0,-2081.0,-111.0
+cps_controls,146.0,281.0,linear|raw,1754.0,1897.0,-142.0,-1206.0,1135.0
+cps_controls,146.0,281.0,linear|instance+stats,1593.0,1897.0,-304.0,-1332.0,872.0
+cps_controls,146.0,281.0,boosted|none,392.0,1897.0,-1505.0,-3708.0,715.0
+cps_controls,146.0,281.0,boosted|instance,1671.0,1897.0,-226.0,-1902.0,1758.0
+cps_controls,146.0,281.0,boosted|raw,1486.0,1897.0,-411.0,-1657.0,1525.0
+cps_controls,146.0,281.0,boosted|instance+stats,1411.0,1897.0,-485.0,-2213.0,1695.0
+cps_controls,,,linear: instance minus instance+stats,-670.0,,,-1747.0,109.0
+cps_controls,,,boosted: instance minus instance+stats,260.0,,,-861.0,1385.0
+psid_controls,100.0,135.0,naive,-45.0,1714.0,-1759.0,-3401.0,-509.0
+psid_controls,100.0,135.0,linear|none,-164.0,1714.0,-1877.0,-3419.0,-312.0
+psid_controls,100.0,135.0,linear|instance,-189.0,1714.0,-1902.0,-3605.0,-346.0
+psid_controls,100.0,135.0,linear|raw,1320.0,1714.0,-394.0,-3395.0,2341.0
+psid_controls,100.0,135.0,linear|instance+stats,2108.0,1714.0,394.0,-2882.0,2596.0
+psid_controls,100.0,135.0,boosted|none,42.0,1714.0,-1672.0,-4131.0,-26.0
+psid_controls,100.0,135.0,boosted|instance,2023.0,1714.0,309.0,-2519.0,1769.0
+psid_controls,100.0,135.0,boosted|raw,495.0,1714.0,-1218.0,-4102.0,2080.0
+psid_controls,100.0,135.0,boosted|instance+stats,2935.0,1714.0,1222.0,-2234.0,3236.0
+psid_controls,,,linear: instance minus instance+stats,-2296.0,,,-4212.0,191.0
+psid_controls,,,boosted: instance minus instance+stats,-912.0,,,-3398.0,1238.0

@@ -47,11 +47,18 @@ robustness when that propensity is correct and overlap holds.
 3. Online Retail II, real histories and real next-week outcomes, simulated assignment, true effect 0.2, 5 seeds,
    frozen Chronos-Bolt with trained heads, plug-in bias at gamma = 1 (95% interval):
    unadjusted 1.062 (0.015); Chronos only 0.418 (0.024); RevIN-style target -0.032 (0.021);
-   with statistics -0.002 (0.018). Repair (b), AIPW: 0.009 (0.036). Trained GRU: PENDING.
+   with statistics -0.002 (0.018). Repair (b), AIPW: 0.009 (0.036). Trained GRU (n = 8000): z-score 0.434 (0.066);
+   with statistics -0.005 (0.053).
    RevIN is nearly harmless here: level is almost uncorrelated (-0.06) with the RevIN-normalised outcome.
+4. Official Causal Transformer network code on tumour growth (results/tumour_ct_official.csv): PENDING.
+5. NSW job training, real treatment with a randomised benchmark (normcausal/nsw.py, results/table_nsw.csv).
+   Design fixed before any estimate was seen. **Inconclusive**: with linear learners normalised earnings give a
+   larger error than earnings with statistics; with boosted trees they do not, and every interval for the
+   difference includes zero in the 60-draw pilot. Final 200-draw bootstrap PENDING.
 
 ## 5. Limitations
-- Treatment assignment is simulated in every experiment; no naturally treated dataset yet.
+- The only study with a naturally occurring treatment (NSW) is inconclusive: 100 to 146 treated men after
+  trimming, and a history window of just two years. The other experiments simulate treatment assignment.
 - On tumour growth, plain global scaling is usually the most accurate choice, better than our repair (a).
 - Repair (b) keeps visible bias under strong confounding at n = 4000.
 - The CRN-style model is our re-implementation, without the original hyperparameter search.

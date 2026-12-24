@@ -7,3 +7,4 @@ pytest
 pyarrow
 python-calamine
 chronos-forecasting
+scikit-learn
