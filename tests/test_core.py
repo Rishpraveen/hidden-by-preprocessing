@@ -1,0 +1,65 @@
+import numpy as np
+import pytest
+
+from normcausal.models import Encoder, aipw, window_stats
+from normcausal.sims import ACTIONS, controlled, tumour, sigmoid
+from normcausal.theory import delta, predicted_bias
+
+
+def test_three_price_zscore_erases_size_of_late_rise():
+    x = np.array([[1000., 1000., 1010.], [1000., 1000., 2000.]])[:, :, None]
+    z = Encoder("instance", x)(x)[0].numpy()
+    assert np.allclose(z[0], z[1], atol=1e-2)          # the flaw in the original prototype
+
+
+def test_window_stats_are_exactly_the_latent_level_and_scale():
+    d = controlled(500, 1, 1, seed=1)
+    x2 = d.x * 3 + 7
+    e = Encoder("instance", d.x)
+    assert np.allclose(e(d.x)[0], e(x2)[0], atol=1e-4)
+
+
+def test_stats_arm_is_invertible():
+    d = controlled(200, 1, 1, seed=2)
+    e = Encoder("instance+stats", d.x)
+    z, c = e(d.x)
+    st = c.numpy() * e.ss + e.sm
+    assert np.allclose(z.numpy()[:, :, 0] * np.exp(st[:, 1:]) + st[:, :1], d.x[:, :, 0], rtol=1e-3)
+
+
+def test_non_stats_arms_never_see_statistics():
+    d = controlled(50, 1, 1)
+    for arm in ("global", "instance", "revin"):
+        assert (Encoder(arm, d.x)(d.x)[1] == 0).all()
+
+
+def test_theory_zero_without_both_arrows_and_matches_simulation():
+    assert abs(delta(0.0)) < 1e-9 and predicted_bias(2, 0, "exogenous") == 0
+    # Oracle regression on z only: stratify finely on z_last, the only policy-relevant shape.
+    d = controlled(400000, 1.5, 1.0, seed=3)
+    m, s = window_stats(d.x)
+    zl = (d.x[:, -1, 0] - m) / s
+    lev = (m - 100) / 20
+    bins = np.digitize(zl, np.quantile(zl, np.linspace(0, 1, 41)[1:-1]))
+    est = np.mean([lev[(bins == b) & (d.a == 1)].mean() - lev[(bins == b) & (d.a == 0)].mean() for b in range(40)])
+    assert est == pytest.approx(delta(1.5), abs=0.02)
+
+
+def test_aipw_consistent_with_wrong_outcome_model_and_true_propensity():
+    d = controlled(400000, 1.0, 1.0, seed=4)
+    m, s = window_stats(d.x)
+    e = sigmoid((m - 100) / 20 + 0.5 * (d.x[:, -1, 0] - m) / s)
+    psi = aipw(d.y, d.a, np.zeros((len(d.y), 2)), e, clip=1e-6)
+    assert psi.mean() == pytest.approx(1.0, abs=0.03)
+
+
+def test_tumour_counterfactual_matches_factual_and_confounding_grows():
+    d = tumour(1500, 8, seed=0)
+    assert np.isfinite(d.x).all() and d.y_cf.shape == (1500, len(ACTIONS))
+    f = d.y_cf[np.arange(1500), d.a]
+    assert np.abs(d.y - f).max() <= 0.06 * d.x[:, -1, 0].max()
+    assert (d.y_cf[:, 3] <= d.y_cf[:, 0] + 1e-9).all()    # treating never grows the tumour
+    level = d.x[:, :, 0].mean(1)
+    assert level[d.a == 3].mean() > 1.5 * level[d.a == 0].mean()
+    d0 = tumour(1500, 0, seed=0)
+    assert np.allclose(np.bincount(d0.a, minlength=4) / 1500, .25, atol=.05)
