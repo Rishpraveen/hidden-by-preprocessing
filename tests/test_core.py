@@ -63,3 +63,24 @@ def test_tumour_counterfactual_matches_factual_and_confounding_grows():
     assert level[d.a == 3].mean() > 1.5 * level[d.a == 0].mean()
     d0 = tumour(1500, 0, seed=0)
     assert np.allclose(np.bincount(d0.a, minlength=4) / 1500, .25, atol=.05)
+
+
+def test_revin_bias_formulas_without_neural_networks():
+    """Closed-form z-only nuisances: plug-in keeps the Jensen factor, AIPW cancels it."""
+    n, gamma = 400000, 1.5
+    d = controlled(n, gamma, 1.0, "next", seed=5)
+    m, s = window_stats(d.x)
+    zl = (d.x[:, -1, 0] - m) / s
+    bins = np.digitize(zl, np.quantile(zl, np.linspace(0, 1, 41)[1:-1]))
+    z2 = np.tanh((d.x[:, -2, 0] - m) / s)
+    r = (d.y - m) / s - 0.5 * zl - 0.5 * z2           # remove the known shape effect
+    f, e = np.zeros((n, 2)), np.zeros(n)
+    for b in range(40):
+        q = bins == b
+        e[q] = d.a[q].mean()
+        for k in (0, 1):
+            f[q, k] = r[q & (d.a == k)].mean()
+    mu = m[:, None] + s[:, None] * (f + (0.5 * zl + 0.5 * z2)[:, None])
+    truth = (d.y_cf[:, 1] - d.y_cf[:, 0]).mean()
+    assert (mu[:, 1] - mu[:, 0]).mean() - truth == pytest.approx(predicted_bias(gamma, 1, "next"), rel=0.03)
+    assert aipw(d.y, d.a, mu, e).mean() - truth == pytest.approx(predicted_bias(gamma, 1, "next", "aipw"), rel=0.03)

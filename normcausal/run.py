@@ -34,7 +34,7 @@ def run_controlled(cfg):
     def add(arm, est, psi):
         rows.append(dict(outcome=outcome, gamma=gamma, beta=beta, backbone=backbone, seed=seed, n=n, arm=arm,
                          estimator=est, bias=psi.mean() - truth, se=psi.std() / np.sqrt(n),
-                         predicted=predicted_bias(gamma, beta, outcome) if arm == main else 0.0))
+                         predicted=predicted_bias(gamma, beta, outcome, est) if arm == main else 0.0))
     for k in arms:
         add(k, "plug-in", mu[k][:, 1] - mu[k][:, 0])
         add(k, "aipw", aipw(d.y, d.a, mu[k], e[k]))

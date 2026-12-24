@@ -40,6 +40,42 @@ class Encoder:
         return torch.tensor(out, dtype=torch.float32), torch.tensor(ctx, dtype=torch.float32)
 
 
+class _Reverse(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x):
+        return x.view_as(x)
+
+    @staticmethod
+    def backward(ctx, g):
+        return -g
+
+
+class CRNStyle(nn.Module):
+    """One-step, CRN-style baseline (Bica et al. 2020): LSTM, small balanced representation,
+    adversarial treatment head with gradient reversal. Our re-implementation, not the authors'
+    code: fixed adversarial weight, no hyperparameter search, one output per action."""
+    ALPHA = 0.01
+
+    def __init__(self, channels, n_out, hidden=32, br=16):
+        super().__init__()
+        self.enc = nn.LSTM(channels, hidden, batch_first=True)
+        self.br = nn.Sequential(nn.Linear(hidden + 2, br), nn.ELU())
+        self.head = nn.Sequential(nn.Linear(br, 64), nn.ELU(), nn.Linear(64, n_out))
+        self.treat = nn.Sequential(nn.Linear(br, 32), nn.ELU(), nn.Linear(32, max(2, n_out)))
+
+    def rep(self, x, ctx):
+        return self.br(torch.cat([self.enc(x)[0][:, -1], ctx], 1))
+
+    def forward(self, x, ctx):
+        return self.head(self.rep(x, ctx))
+
+    def outcome_loss(self, x, ctx, a, y):
+        r = self.rep(x, ctx)
+        mse = ((self.head(r).gather(1, a[:, None])[:, 0] - y) ** 2).mean()
+        adv = nn.functional.cross_entropy(self.treat(_Reverse.apply(r)), a)
+        return mse + self.ALPHA * adv if self.training else mse
+
+
 class Net(nn.Module):
     """History encoder with one output per action."""
 
@@ -103,9 +139,14 @@ def fit_outcome(arm, backbone, d, idx, n_actions, seed, epochs=30):
         target = torch.tensor(r / rs, dtype=torch.float32)
     else:
         target = torch.tensor((y - ym) / ys, dtype=torch.float32)
-    net = Net(backbone, x.shape[2], x.shape[1], n_actions)
-    rows = lambda b: net(xi[b], ci[b]).gather(1, a[b, None])[:, 0]
-    _train(net, (xi,), lambda _, b: ((rows(b) - target[b]) ** 2).mean(), seed, epochs)
+    if backbone == "crn":
+        net = CRNStyle(x.shape[2], n_actions)
+        loss = lambda _, b: net.outcome_loss(xi[b], ci[b], a[b], target[b])
+    else:
+        net = Net(backbone, x.shape[2], x.shape[1], n_actions)
+        rows = lambda b: net(xi[b], ci[b]).gather(1, a[b, None])[:, 0]
+        loss = lambda _, b: ((rows(b) - target[b]) ** 2).mean()
+    _train(net, (xi,), loss, seed, epochs)
 
     def predict(xn):
         with torch.no_grad():
@@ -122,7 +163,7 @@ def fit_propensity(arm, backbone, d, idx, seed, epochs=20):
     x, a = d.x[idx], torch.tensor(d.a[idx], dtype=torch.float32)
     enc = Encoder("instance" if arm == "revin" else arm, x)
     xi, ci = enc(x)
-    net = Net(backbone, x.shape[2], x.shape[1], 1)
+    net = Net("gru" if backbone == "crn" else backbone, x.shape[2], x.shape[1], 1)
     bce = nn.BCEWithLogitsLoss()
     _train(net, (xi,), lambda _, b: bce(net(xi[b], ci[b])[:, 0], a[b]), seed, epochs)
 

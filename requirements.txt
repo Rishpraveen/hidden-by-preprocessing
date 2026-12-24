@@ -4,3 +4,6 @@ pandas
 scipy
 matplotlib
 pytest
+pyarrow
+python-calamine
+chronos-forecasting

@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from .theory import predicted_bias
+
 COL = {"global": "#4477AA", "instance": "#CC3311", "revin": "#CC3311", "instance+stats": "#228833"}
 
 
@@ -25,6 +27,11 @@ def main():
     pd.set_option("display.width", 220, "display.max_rows", 500)
     c = load("controlled")
     if c is not None:
+        # Recomputed here so older CSVs pick up the estimator-specific formula.
+        key = ["gamma", "beta", "outcome", "estimator"]
+        pred = {k: predicted_bias(*k) for k in c[key].drop_duplicates().itertuples(index=False, name=None)}
+        c["predicted"] = [pred[k] if arm in ("instance", "revin") else 0.0
+                          for *k, arm in c[key + ["arm"]].itertuples(index=False, name=None) for k in [tuple(k)]]
         t = c.groupby(["outcome", "backbone", "beta", "gamma", "estimator", "arm"]).agg(
             predicted=("predicted", "first"), bias=("bias", "mean"), ci95=("bias", ci), seeds=("bias", "size")).round(3)
         t.to_csv("results/table_controlled.csv")
@@ -60,6 +67,12 @@ def main():
             x.set(title=b, xlabel="confounding strength", ylabel="effect RMSE (% of max volume)")
             x.legend(frameon=False, fontsize=8)
         fig.tight_layout(); fig.savefig("results/fig_tumour.png", dpi=180)
+    r = load("retail")
+    if r is not None:
+        t = r.groupby(["encoder", "n", "gamma", "arm", "estimator"]).agg(
+            bias=("bias", "mean"), ci95=("bias", ci), seeds=("bias", "size")).round(3)
+        t.to_csv("results/table_retail.csv")
+        print(t.to_string())
 
 
 if __name__ == "__main__":
