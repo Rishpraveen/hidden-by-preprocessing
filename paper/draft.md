@@ -1,0 +1,63 @@
+# Hidden by Preprocessing: Instance Normalisation Can Turn Observed Confounders into Hidden Ones
+
+*Working draft. Sections marked PENDING have no final numbers yet.*
+
+## 1. Problem
+Sequence models commonly rescale each input window by its own mean and standard deviation, and RevIN restores
+them on the output. For forecasting this handles distribution shift. For treatment effects it can fail: if a
+decision-maker reacts to the level of a series, and level also affects the outcome, level is a confounder. It is
+in the dataset, but the model never sees it.
+
+## 2. Setup
+Window X = m + s z, with m, s the window mean and standard deviation and z = N(X) the normalised window.
+Treatment A is binary, potential outcomes Y(0), Y(1). Assume consistency, overlap, and no unobserved confounding
+given the raw window: Y(a) independent of A given X. Target: ATE = E[Y(1) - Y(0)].
+
+## 3. Results
+**Proposition 1 (what is adjusted for).** A model that sees only z estimates
+E_z[ E[Y | A=1, z] - E[Y | A=0, z] ]. This equals the ATE for every outcome law only if treatment is independent
+of (m, s) given z. The raw window satisfies ignorability; the normalised window need not.
+
+**Proposition 2 (additive level effect).** Let l be the standardised level, independent of z, with
+Y = g(z) + tau A + beta l + noise. Then bias = beta D, where D = E_z[ E[l | A=1, z] - E[l | A=0, z] ].
+It is zero if beta = 0 or if level does not drive treatment.
+
+**Proposition 3 (RevIN).** Let Y = m + s (g(z) + tau A) + c beta l + noise, with s independent of (l, z, A).
+- beta = 0: the outcome is affine-equivariant and RevIN is unbiased, even under strong level-based treatment.
+- Plug-in, squared loss on (Y - m)/s: bias = c beta D E[s] E[1/s]. By Jensen E[s]E[1/s] >= 1.
+- AIPW with a propensity that sees only z: bias = c beta D. The correction removes the Jensen factor, not the
+  confounding. *This case was derived after pilot results disagreed with the plug-in formula; it was then checked
+  by a simulation that uses no neural networks.*
+
+*Proof sketch.* The normalised target is g + tau A + c beta l / s, whose regression on (a, z) is
+g + tau a + c beta E[1/s] E[l | a, z]. Multiply by s and average. For AIPW, the residual given (a, z) averages
+c beta E[l | a, z] (1 - E[s]E[1/s]); adding it leaves c beta E[l | a, z].
+
+**Corollary (double robustness does not help by itself).** It needs one correct nuisance *given a sufficient
+adjustment set*. If both models see only z, neither is.
+
+**Repairs.** (a) Give the model (m, log s); the map X to (z, m, s) is invertible, so nothing is lost.
+(b) Keep a normalised outcome model and give the statistics to the propensity model only: consistent by double
+robustness when that propensity is correct and overlap holds.
+
+## 4. Experiments
+1. Controlled simulator: results/table_controlled.csv, results/fig_controlled.png. Transformer PENDING.
+2. Tumour growth: results/table_tumour.csv, results/fig_tumour.png. CRN-style baseline PENDING.
+3. Online Retail II with real outcomes, trained GRU and frozen Chronos-Bolt: PENDING.
+
+## 5. Limitations
+- Treatment assignment is simulated in every experiment; no naturally treated dataset yet.
+- On tumour growth, plain global scaling is usually the most accurate choice, better than our repair (a).
+- Repair (b) keeps visible bias under strong confounding at n = 4000.
+- The CRN-style model is our re-implementation, without the original hyperparameter search.
+- Statistics concatenated to a large embedding can be ignored in practice. On the retail data, 2 statistics beside
+  768 embedding features left most of the bias until the embedding was compressed.
+- Retail intervals cover treatment assignment and fold splits, not resampling of the shop.
+
+## 6. Related work (to expand)
+- Melnychuk, Frauen, Feuerriegel (ICLR 2024, arXiv 2311.11321): representation-induced confounding bias from
+  *learned* representations. Ours is a fixed, very common preprocessing step with a closed form. Closest work.
+- Kim et al. (ICLR 2022): RevIN. "On the Role of Reversible Instance Normalization" (arXiv 2603.11869): forecasting critique.
+- "Does Normalization Choice Matter for Causal Large Time-Series Models?" (arXiv 2606.09954): *causal* there means no
+  future leakage, not treatment effects.
+- Causal Transformer (arXiv 2204.07258), G-Transformer (arXiv 2405.21012), CRN (arXiv 2002.04083).
