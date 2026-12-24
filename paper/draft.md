@@ -41,9 +41,14 @@ adjustment set*. If both models see only z, neither is.
 robustness when that propensity is correct and overlap holds.
 
 ## 4. Experiments
-1. Controlled simulator: results/table_controlled.csv, results/fig_controlled.png. Transformer PENDING.
-2. Tumour growth: results/table_tumour.csv, results/fig_tumour.png. CRN-style baseline PENDING.
-3. Online Retail II with real outcomes, trained GRU and frozen Chronos-Bolt: PENDING.
+1. Controlled simulator: results/table_controlled.csv, results/fig_controlled.png. GRU 5 seeds, Transformer 3 seeds.
+   Both follow the formula; repair (b) is only partial under strong confounding (Transformer, RevIN: 5.4 to 1.1).
+2. Tumour growth: results/table_tumour.csv, results/fig_tumour.png. GRU, Transformer, CRN-style; 5 seeds each.
+3. Online Retail II, real histories and real next-week outcomes, simulated assignment, true effect 0.2, 5 seeds,
+   frozen Chronos-Bolt with trained heads, plug-in bias at gamma = 1 (95% interval):
+   unadjusted 1.062 (0.015); Chronos only 0.418 (0.024); RevIN-style target -0.032 (0.021);
+   with statistics -0.002 (0.018). Repair (b), AIPW: 0.009 (0.036). Trained GRU: PENDING.
+   RevIN is nearly harmless here: level is almost uncorrelated (-0.06) with the RevIN-normalised outcome.
 
 ## 5. Limitations
 - Treatment assignment is simulated in every experiment; no naturally treated dataset yet.

@@ -1,0 +1,151 @@
+encoder,gamma,seed,n,arm,estimator,bias
+chronos,0.0,0,20000,no adjustment,difference in means,0.12609571736157638
+chronos,0.0,0,20000,instance,plug-in,-0.07187030934176591
+chronos,0.0,0,20000,instance,aipw,-0.06424195555331308
+chronos,0.0,0,20000,revin,plug-in,-0.04550602687038921
+chronos,0.0,0,20000,revin,aipw,-0.05659533118660634
+chronos,0.0,0,20000,instance+stats,plug-in,-0.05101105595080163
+chronos,0.0,0,20000,instance+stats,aipw,-0.062181920981630584
+chronos,0.0,0,20000,instance + stats propensity,aipw,-0.06990336309332765
+chronos,0.0,0,20000,revin + stats propensity,aipw,-0.06292664279468704
+chronos,0.0,0,20000,true propensity (check),aipw,-0.0636882779425251
+chronos,0.5,0,20000,no adjustment,difference in means,0.6805105024336939
+chronos,0.5,0,20000,instance,plug-in,0.18907137036713195
+chronos,0.5,0,20000,instance,aipw,0.2007540481941777
+chronos,0.5,0,20000,revin,plug-in,-0.034521499943578116
+chronos,0.5,0,20000,revin,aipw,-0.03731805235586946
+chronos,0.5,0,20000,instance+stats,plug-in,-0.021035202163290856
+chronos,0.5,0,20000,instance+stats,aipw,-0.024401833142513762
+chronos,0.5,0,20000,instance + stats propensity,aipw,-0.009401912374618293
+chronos,0.5,0,20000,revin + stats propensity,aipw,-0.023351857732577558
+chronos,0.5,0,20000,true propensity (check),aipw,-0.0296144548283524
+chronos,1.0,0,20000,no adjustment,difference in means,1.0566746941834817
+chronos,1.0,0,20000,instance,plug-in,0.39833435749841556
+chronos,1.0,0,20000,instance,aipw,0.40473166557218226
+chronos,1.0,0,20000,revin,plug-in,-0.06132212416000493
+chronos,1.0,0,20000,revin,aipw,-0.04714404959166174
+chronos,1.0,0,20000,instance+stats,plug-in,-0.0216502456211288
+chronos,1.0,0,20000,instance+stats,aipw,-0.020795357309834173
+chronos,1.0,0,20000,instance + stats propensity,aipw,-0.03591968011122684
+chronos,1.0,0,20000,revin + stats propensity,aipw,-0.01123422670637969
+chronos,1.0,0,20000,true propensity (check),aipw,-0.036888240341801354
+chronos,0.0,1,20000,no adjustment,difference in means,0.18225593356587771
+chronos,0.0,1,20000,instance,plug-in,0.0072485834223963985
+chronos,0.0,1,20000,instance,aipw,0.008350043704038218
+chronos,0.0,1,20000,revin,plug-in,0.024275195808160788
+chronos,0.0,1,20000,revin,aipw,0.009428775296530217
+chronos,0.0,1,20000,instance+stats,plug-in,0.010582179548263043
+chronos,0.0,1,20000,instance+stats,aipw,0.007742761033065815
+chronos,0.0,1,20000,instance + stats propensity,aipw,-0.0005673650163129929
+chronos,0.0,1,20000,revin + stats propensity,aipw,0.005104426444792254
+chronos,0.0,1,20000,true propensity (check),aipw,0.001402948257018477
+chronos,0.5,1,20000,no adjustment,difference in means,0.7091728615613369
+chronos,0.5,1,20000,instance,plug-in,0.23639501150004855
+chronos,0.5,1,20000,instance,aipw,0.2360782562272321
+chronos,0.5,1,20000,revin,plug-in,0.012349214512891504
+chronos,0.5,1,20000,revin,aipw,-0.007966378257041523
+chronos,0.5,1,20000,instance+stats,plug-in,0.015422781527600987
+chronos,0.5,1,20000,instance+stats,aipw,0.011146039467907015
+chronos,0.5,1,20000,instance + stats propensity,aipw,0.02967170988161627
+chronos,0.5,1,20000,revin + stats propensity,aipw,0.004312128735308424
+chronos,0.5,1,20000,true propensity (check),aipw,0.0038255307110379444
+chronos,1.0,1,20000,no adjustment,difference in means,1.0567989515303635
+chronos,1.0,1,20000,instance,plug-in,0.4002010778502418
+chronos,1.0,1,20000,instance,aipw,0.4026318329683323
+chronos,1.0,1,20000,revin,plug-in,-0.022090891035047716
+chronos,1.0,1,20000,revin,aipw,-0.03799885868054989
+chronos,1.0,1,20000,instance+stats,plug-in,-0.01183405918080635
+chronos,1.0,1,20000,instance+stats,aipw,-0.010900159990596375
+chronos,1.0,1,20000,instance + stats propensity,aipw,0.006312551628992608
+chronos,1.0,1,20000,revin + stats propensity,aipw,-0.016860799124676307
+chronos,1.0,1,20000,true propensity (check),aipw,-0.01770546122379757
+chronos,0.0,2,20000,no adjustment,difference in means,0.1361903047504877
+chronos,0.0,2,20000,instance,plug-in,-0.005290886987534993
+chronos,0.0,2,20000,instance,aipw,-0.021184021323456564
+chronos,0.0,2,20000,revin,plug-in,0.03522509264671733
+chronos,0.0,2,20000,revin,aipw,0.001109605550280307
+chronos,0.0,2,20000,instance+stats,plug-in,0.01293250827655415
+chronos,0.0,2,20000,instance+stats,aipw,-0.0021752153288890075
+chronos,0.0,2,20000,instance + stats propensity,aipw,-0.01563656959350576
+chronos,0.0,2,20000,revin + stats propensity,aipw,-0.005034410894650065
+chronos,0.0,2,20000,true propensity (check),aipw,-0.003499586000269367
+chronos,0.5,2,20000,no adjustment,difference in means,0.669753724348209
+chronos,0.5,2,20000,instance,plug-in,0.23951275833242996
+chronos,0.5,2,20000,instance,aipw,0.22105009190647412
+chronos,0.5,2,20000,revin,plug-in,0.009715702128286735
+chronos,0.5,2,20000,revin,aipw,-0.0185575697695185
+chronos,0.5,2,20000,instance+stats,plug-in,0.011838689522081586
+chronos,0.5,2,20000,instance+stats,aipw,-0.0035461392597838926
+chronos,0.5,2,20000,instance + stats propensity,aipw,0.04364385191420714
+chronos,0.5,2,20000,revin + stats propensity,aipw,-0.015047641574396753
+chronos,0.5,2,20000,true propensity (check),aipw,-0.00847225085123779
+chronos,1.0,2,20000,no adjustment,difference in means,1.0630673105310229
+chronos,1.0,2,20000,instance,plug-in,0.44225459690562113
+chronos,1.0,2,20000,instance,aipw,0.4299006234317008
+chronos,1.0,2,20000,revin,plug-in,-0.01670242313257464
+chronos,1.0,2,20000,revin,aipw,-0.029121854545264975
+chronos,1.0,2,20000,instance+stats,plug-in,0.0006796852981436063
+chronos,1.0,2,20000,instance+stats,aipw,-0.010065488881257051
+chronos,1.0,2,20000,instance + stats propensity,aipw,0.00596851065046794
+chronos,1.0,2,20000,revin + stats propensity,aipw,-0.01818495836638201
+chronos,1.0,2,20000,true propensity (check),aipw,-0.01483059613785348
+chronos,0.0,3,20000,no adjustment,difference in means,0.1917892795423916
+chronos,0.0,3,20000,instance,plug-in,0.012744478945620807
+chronos,0.0,3,20000,instance,aipw,0.012790605838916086
+chronos,0.0,3,20000,revin,plug-in,0.030719747899509126
+chronos,0.0,3,20000,revin,aipw,0.0003402612147542783
+chronos,0.0,3,20000,instance+stats,plug-in,0.008302456342395625
+chronos,0.0,3,20000,instance+stats,aipw,0.002614909162443557
+chronos,0.0,3,20000,instance + stats propensity,aipw,-0.00032651070742600874
+chronos,0.0,3,20000,revin + stats propensity,aipw,0.0023359471853567904
+chronos,0.0,3,20000,true propensity (check),aipw,-0.002531728895171864
+chronos,0.5,3,20000,no adjustment,difference in means,0.6951333452200876
+chronos,0.5,3,20000,instance,plug-in,0.22729144160714804
+chronos,0.5,3,20000,instance,aipw,0.23010606597930433
+chronos,0.5,3,20000,revin,plug-in,-0.0008363748538282034
+chronos,0.5,3,20000,revin,aipw,-0.017330022474256718
+chronos,0.5,3,20000,instance+stats,plug-in,0.005934372185664644
+chronos,0.5,3,20000,instance+stats,aipw,-0.0048741892619478255
+chronos,0.5,3,20000,instance + stats propensity,aipw,0.028002094065671362
+chronos,0.5,3,20000,revin + stats propensity,aipw,-0.004500756587689919
+chronos,0.5,3,20000,true propensity (check),aipw,-0.011502500014286265
+chronos,1.0,3,20000,no adjustment,difference in means,1.0827265111756184
+chronos,1.0,3,20000,instance,plug-in,0.4323904885694419
+chronos,1.0,3,20000,instance,aipw,0.4282056344969724
+chronos,1.0,3,20000,revin,plug-in,-0.03003298375797231
+chronos,1.0,3,20000,revin,aipw,-0.038859683377619664
+chronos,1.0,3,20000,instance+stats,plug-in,0.010266108446705391
+chronos,1.0,3,20000,instance+stats,aipw,-0.007636862321886678
+chronos,1.0,3,20000,instance + stats propensity,aipw,0.027078531927605204
+chronos,1.0,3,20000,revin + stats propensity,aipw,-0.008894599600936026
+chronos,1.0,3,20000,true propensity (check),aipw,-0.019188127058317767
+chronos,0.0,4,20000,no adjustment,difference in means,0.14022099974054186
+chronos,0.0,4,20000,instance,plug-in,-0.014249012797752009
+chronos,0.0,4,20000,instance,aipw,-0.010269023244938669
+chronos,0.0,4,20000,revin,plug-in,0.021354827214017935
+chronos,0.0,4,20000,revin,aipw,0.007981974743515807
+chronos,0.0,4,20000,instance+stats,plug-in,-0.00010214241008502101
+chronos,0.0,4,20000,instance+stats,aipw,0.005054905935416604
+chronos,0.0,4,20000,instance + stats propensity,aipw,-0.0014611230520315543
+chronos,0.0,4,20000,revin + stats propensity,aipw,0.0029049856844582667
+chronos,0.0,4,20000,true propensity (check),aipw,-0.0023924234012179246
+chronos,0.5,4,20000,no adjustment,difference in means,0.6693176975633663
+chronos,0.5,4,20000,instance,plug-in,0.21534033452755935
+chronos,0.5,4,20000,instance,aipw,0.23571401188327779
+chronos,0.5,4,20000,revin,plug-in,-0.014812204424847347
+chronos,0.5,4,20000,revin,aipw,-0.010740328829533297
+chronos,0.5,4,20000,instance+stats,plug-in,0.0009330929210583927
+chronos,0.5,4,20000,instance+stats,aipw,0.011138672350590961
+chronos,0.5,4,20000,instance + stats propensity,aipw,0.02929795600445395
+chronos,0.5,4,20000,revin + stats propensity,aipw,0.0007953685887031603
+chronos,0.5,4,20000,true propensity (check),aipw,0.00027584926238621854
+chronos,1.0,4,20000,no adjustment,difference in means,1.050668785420946
+chronos,1.0,4,20000,instance,plug-in,0.4170685406759322
+chronos,1.0,4,20000,instance,aipw,0.44685703964246265
+chronos,1.0,4,20000,revin,plug-in,-0.03120454292831265
+chronos,1.0,4,20000,revin,aipw,-0.016596158835585184
+chronos,1.0,4,20000,instance+stats,plug-in,0.011650100487289317
+chronos,1.0,4,20000,instance+stats,aipw,0.014946700778613264
+chronos,1.0,4,20000,instance + stats propensity,aipw,0.04144572109282971
+chronos,1.0,4,20000,revin + stats propensity,aipw,0.002520976967714278
+chronos,1.0,4,20000,true propensity (check),aipw,0.00616627463583716

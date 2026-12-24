@@ -1,0 +1,31 @@
+encoder,n,gamma,arm,estimator,bias,ci95,seeds
+chronos,20000,0.0,instance,aipw,-0.015,0.038,5
+chronos,20000,0.0,instance,plug-in,-0.014,0.042,5
+chronos,20000,0.0,instance + stats propensity,aipw,-0.018,0.037,5
+chronos,20000,0.0,instance+stats,aipw,-0.01,0.037,5
+chronos,20000,0.0,instance+stats,plug-in,-0.004,0.033,5
+chronos,20000,0.0,no adjustment,difference in means,0.155,0.037,5
+chronos,20000,0.0,revin,aipw,-0.008,0.034,5
+chronos,20000,0.0,revin,plug-in,0.013,0.041,5
+chronos,20000,0.0,revin + stats propensity,aipw,-0.012,0.036,5
+chronos,20000,0.0,true propensity (check),aipw,-0.014,0.034,5
+chronos,20000,0.5,instance,aipw,0.225,0.018,5
+chronos,20000,0.5,instance,plug-in,0.222,0.025,5
+chronos,20000,0.5,instance + stats propensity,aipw,0.024,0.025,5
+chronos,20000,0.5,instance+stats,aipw,-0.002,0.018,5
+chronos,20000,0.5,instance+stats,plug-in,0.003,0.018,5
+chronos,20000,0.5,no adjustment,difference in means,0.685,0.021,5
+chronos,20000,0.5,revin,aipw,-0.018,0.014,5
+chronos,20000,0.5,revin,plug-in,-0.006,0.024,5
+chronos,20000,0.5,revin + stats propensity,aipw,-0.008,0.014,5
+chronos,20000,0.5,true propensity (check),aipw,-0.009,0.016,5
+chronos,20000,1.0,instance,aipw,0.422,0.023,5
+chronos,20000,1.0,instance,plug-in,0.418,0.024,5
+chronos,20000,1.0,instance + stats propensity,aipw,0.009,0.036,5
+chronos,20000,1.0,instance+stats,aipw,-0.007,0.016,5
+chronos,20000,1.0,instance+stats,plug-in,-0.002,0.018,5
+chronos,20000,1.0,no adjustment,difference in means,1.062,0.015,5
+chronos,20000,1.0,revin,aipw,-0.034,0.014,5
+chronos,20000,1.0,revin,plug-in,-0.032,0.021,5
+chronos,20000,1.0,revin + stats propensity,aipw,-0.011,0.01,5
+chronos,20000,1.0,true propensity (check),aipw,-0.016,0.019,5
