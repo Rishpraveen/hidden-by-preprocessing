@@ -14,8 +14,8 @@
 - E1: controlled simulator with known effects; measured bias against the formula.
 - E2: standard tumour-growth benchmark, counterfactual error by confounding strength.
 - E3: GRU and Transformer backbones, multiple seeds, confidence intervals.
-- E4 (later): semi-synthetic real data, and a frozen time-series foundation model.
-- E5 (later): published baselines (CRN, Causal Transformer, G-Transformer).
+- E4: semi-synthetic shop sales with a frozen foundation model (done); X5 randomised trial with induced confounding (running).
+- E5: CRN-style baseline (done), official Causal Transformer network (running); G-Transformer (later).
 
 ## What would sink it
 - E1 bias does not follow the formula.

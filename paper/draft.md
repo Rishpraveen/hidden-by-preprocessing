@@ -54,11 +54,21 @@ robustness when that propensity is correct and overlap holds.
 5. NSW job training, real treatment with a randomised benchmark (normcausal/nsw.py, results/table_nsw.csv).
    Design fixed before any estimate was seen. **Inconclusive**: with linear learners normalised earnings give a
    larger error than earnings with statistics; with boosted trees they do not, and every interval for the
-   difference includes zero in the 60-draw pilot. Final 200-draw bootstrap PENDING.
+   difference includes zero in the 60-draw pilot. The final 200-draw bootstrap agrees:
+   every interval for the difference still includes zero.
+6. X5 RetailHero (normcausal/x5.py): real SMS treatment, real purchases, 16 weeks of real history, 200,039 clients.
+   Trial effect +3.3 points (se 0.22). Confounding induced by RCT rejection sampling (Keith et al. 2023), so only
+   unit selection is artificial. The source does not state that treatment was randomised; pre-message covariates
+   are balanced (joint F test p = 0.53). An apparent imbalance in "ever redeemed" came from redemptions dated
+   after the message, so it is post-treatment and excluded. Results PENDING.
+7. Leakage diagnostic (results/table_leakage.csv): held-out R^2 of level predicted from the normalised window is
+   0.00 in the controlled simulator, 0.56 tumour growth, 0.63 Online Retail, 0.91 X5. Proposition 2 assumes level is
+   independent of shape; where shape reveals level, as with zero-spend weeks, less bias is possible.
 
 ## 5. Limitations
-- The only study with a naturally occurring treatment (NSW) is inconclusive: 100 to 146 treated men after
-  trimming, and a history window of just two years. The other experiments simulate treatment assignment.
+- The only study with naturally occurring treatment selection (NSW) is inconclusive: 100 to 146 treated men after
+  trimming, and a history window of just two years. X5 has real treatments but induced
+  selection; the remaining experiments simulate assignment.
 - On tumour growth, plain global scaling is usually the most accurate choice, better than our repair (a).
 - Repair (b) keeps visible bias under strong confounding at n = 4000.
 - The CRN-style model is our re-implementation, without the original hyperparameter search.
@@ -67,6 +77,7 @@ robustness when that propensity is correct and overlap holds.
 - Retail intervals cover treatment assignment and fold splits, not resampling of the shop.
 
 ## 6. Related work (to expand)
+- Keith et al. (TMLR 2023, arXiv 2307.15176): RCT rejection sampling, used for X5.
 - Melnychuk, Frauen, Feuerriegel (ICLR 2024, arXiv 2311.11321): representation-induced confounding bias from
   *learned* representations. Ours is a fixed, very common preprocessing step with a closed form. Closest work.
 - Kim et al. (ICLR 2022): RevIN. "On the Role of Reversible Instance Normalization" (arXiv 2603.11869): forecasting critique.

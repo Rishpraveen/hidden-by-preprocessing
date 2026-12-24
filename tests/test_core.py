@@ -84,3 +84,20 @@ def test_revin_bias_formulas_without_neural_networks():
     truth = (d.y_cf[:, 1] - d.y_cf[:, 0]).mean()
     assert (mu[:, 1] - mu[:, 0]).mean() - truth == pytest.approx(predicted_bias(gamma, 1, "next"), rel=0.03)
     assert aipw(d.y, d.a, mu, e).mean() - truth == pytest.approx(predicted_bias(gamma, 1, "next", "aipw"), rel=0.03)
+
+
+def test_rejection_sampling_keeps_covariates_and_effect_but_confounds():
+    from normcausal.x5 import reject
+    rng = np.random.default_rng(0)
+    n = 400000
+    c = rng.normal(size=n)
+    a = (rng.random(n) < 0.5).astype(int)
+    y = 2 * c + a * (1 + 0.5 * c) + rng.normal(size=n)
+    p = sigmoid(c)
+    k = reject(a, p, rng)
+    assert c[k].mean() == pytest.approx(0, abs=0.01) and c[k].std() == pytest.approx(1, abs=0.01)
+    b = np.abs(p[k] - 0.7) < 0.02
+    assert a[k][b].mean() == pytest.approx(0.7, abs=0.02)
+    assert y[k][a[k] == 1].mean() - y[k][a[k] == 0].mean() > 2                     # naive is confounded
+    ak, yk, pk = a[k], y[k], p[k]
+    assert (ak * yk / pk - (1 - ak) * yk / (1 - pk)).mean() == pytest.approx(1, abs=0.04)   # truth recovered

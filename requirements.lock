@@ -10,6 +10,7 @@ cuda-bindings==13.5.1
 cuda-pathfinder==1.10.2
 cuda-toolkit==13.2.2
 cycler==0.12.1
+duckdb==2.0.1
 einops==0.8.2
 filelock==4.7.0
 fonttools==4.69.1
