@@ -1,0 +1,13 @@
+date,source,query,total_hits,retrieved
+2026-12-25,openalex,"(""pre-trained representations"" OR ""pretrained representations"" OR ""pre-trained embeddings"" OR ""foundation model embeddings"") AND (confounding OR confounder OR ""treatment effect"")",18,18
+2026-12-25,openalex,"(normalization OR normalisation) AND (""strips"" OR ""discards"" OR ""removes"" OR ""erases"") AND (level OR magnitude OR scale) AND ""time series"" AND (causal OR treatment OR confounding)",53,53
+2026-12-25,openalex,"(""absolute level"" OR ""absolute values"" OR ""baseline level"") AND normalization AND (""treatment effect"" OR confounding) AND (patient OR longitudinal OR ""time series"")",39,39
+2026-12-25,openalex,"(""counterfactual"" OR ""treatment effect"") AND ""over time"" AND (normalization OR scaling OR standardization) AND (transformer OR recurrent OR ""neural network"")",43,43
+2026-12-25,openalex,"(""collapsing"" OR ""coarsening"" OR ""discretization"" OR ""categorization"") AND confounder AND ""residual confounding"" AND (bias) AND (continuous)",36,36
+2026-12-25,openalex,"(""pre-processing"" OR preprocessing) AND (""induced confounding"" OR ""induces confounding"" OR ""introduces confounding"" OR ""residual confounding"")",12,12
+2026-12-25,openalex,"(""foundation model"" OR ""foundation models"") AND ""time series"" AND embeddings AND (""causal inference"" OR ""treatment effect"" OR confounding)",5,5
+2026-12-25,cites:Schulte2025,all citing works,8,8
+2026-12-25,cites:BeWary2026,all citing works,0,0
+2026-12-25,cites:Huang2024,all citing works,7,7
+2026-12-25,cites:RICB_all,all citing works,31,31
+2026-12-25,cites:NonstationaryTransformers,"""treatment effect"" OR counterfactual OR ""causal effect"" OR confounding OR confounder",10,10

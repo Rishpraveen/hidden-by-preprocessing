@@ -9,6 +9,7 @@
 \title{Hidden by Preprocessing:\\Instance Normalisation Can Turn Observed Confounders into Hidden Ones}
 \author{Anonymous draft}
 \date{}
+\setlength{\belowcaptionskip}{5pt}
 \begin{document}
 \maketitle
 
@@ -38,7 +39,7 @@ what window normalisation removes. The analyst has measured the confounder, but 
 (i) A closed-form bias for window $z$-scoring and RevIN, with conditions under which each is harmless.
 (ii) A bound on the bias in terms of a quantity that can be measured before any effect is estimated.
 (iii) A demonstration that double robustness alone does not help, and two repairs.
-(iv) Experiments on simulated, semi-synthetic and randomised data, including a frozen pretrained model and the published
+(iv) Experiments on simulated, semi-synthetic and trial data, including a frozen pretrained model and the published
 Causal Transformer network.
 
 \section{Setup}
@@ -58,6 +59,8 @@ The first claim is the definition of adjustment for $Z$. If $A\ind(m,s)\mid Z$, 
 implies ignorability given $Z$. Otherwise there is a bounded $h(m,s,Z)$ with
 $\E_Z\{\E[h\mid A{=}1,Z]-\E[h\mid A{=}0,Z]\}\neq0$; take $Y(0)=Y(1)=h$, for which $\tau=0$ and $\tau_Z\neq0$.
 \end{proof}
+This is not a new condition: \citet{schulte} call a representation that preserves the adjustment formula $P$-valid, and assume it of pretrained
+features. Proposition~\ref{p:est} states it for $Z=N(X)$; the results below give the size of the bias when it fails.
 
 \begin{proposition}[Additive level effect]\label{p:add}
 Let $Y=g(Z)+\tau A+\beta\ell+\varepsilon$ with $\E[\varepsilon\mid A,X]=0$. Then $\tau_Z-\tau=\beta\Delta$, where
@@ -122,6 +125,8 @@ Setting $\gamma=0$ or $\beta=0$ removes the bias. Repair (b) is only partial at 
 and next-day volume under four actions. Table~\ref{t:tumour} reports effect error for four networks: two of ours, a CRN-style model that we
 re-implemented with adversarial balancing, and the Causal Transformer built from the authors' network code with our training loop.
 Without confounding, RevIN is among the best options; with strong confounding it has the highest mean error, although its intervals are wide. Balancing does not prevent this.
+\citet{turner} report a related pattern on this simulator with other models: predicting in RevIN scale rather than global scale raises error from 2.7\% to 8.3\% when
+test plans are random, but lowers it from 4.9\% to 3.6\% under the usual test plans. They do not study confounding, so this is only suggestive.
 Global scaling is at least as accurate as our repair.
 \begin{table}[t]\centering\small
 \caption{Tumour growth, $\gamma=8$: root mean squared error of treatment effects, \% of maximum volume. Five seeds.}\label{t:tumour}
@@ -136,7 +141,7 @@ correlation of only $-0.06$ with the RevIN-normalised outcome.
 \caption{Shop sales, $\gamma=1$: bias for a true effect of 0.2. Plug-in unless marked. Five seeds; 8{,}000 windows for GRU, 20{,}000 for Chronos-Bolt.}\label{t:retail}
 \input{tables/retail.tex}\end{table}
 
-\paragraph{Randomised marketing trial.} X5 RetailHero contains 200{,}039 customers, 16 weeks of spending before a message, and a real
+\paragraph{Marketing trial.} X5 RetailHero contains 200{,}039 customers, 16 weeks of spending before a message, and a real
 purchase outcome. The trial effect is 3.3 percentage points (standard error 0.22). We induce confounding by RCT rejection sampling
 \citep{keith}, which removes customers so that treatment depends on level but preserves the covariate distribution and the effect.
 The estimated effect is inflated by 1.4 points with a trained GRU and by 3.2 points, nearly the size of the trial effect
@@ -161,15 +166,26 @@ for the difference include zero.
 \input{tables/nsw.tex}\end{table}
 
 \section{Related work}
-\citet{ricb} study confounding bias caused by \emph{learned} low-dimensional representations and bound it. Our setting is a special case in
-which the representation is a fixed and widely used preprocessing step, which allows a closed form, an equivariance condition and a
-direct repair. \citet{berthelier} examine RevIN for forecasting. \citet{vilhes} study normalisation in ``causal'' time-series models, where
-causal means free of future leakage. Models for counterfactual outcomes over time include CRN \citep{crn}, the Causal Transformer
-\citep{ct} and IGC-Net \citep{igcnet}. We did not find earlier work on window normalisation and treatment effects, although our search was not systematic.
+\paragraph{Representations and confounding.} \citet{ricb} bound the confounding bias caused by \emph{learned} low-dimensional representations.
+\citet{schulte} give conditions under which pretrained features support valid adjustment, for images and text, and \citet{shimizu} studies embeddings as covariates
+in econometrics. We study a fixed and widely used preprocessing step for which the condition can fail in a known way. This allows a closed form, an equivariance condition and a direct repair.
+
+\paragraph{Normalisation.} Work on forecasting has shown that normalisation can discard useful information \citep{nonstat,ennadir}, and has examined RevIN
+\citep{berthelier} and its effect on pretrained forecasters \citep{ahmed}. \citet{phan} show that it strips the cues needed to route inputs between experts, and
+repair this by routing on the raw input, an idea close to our repair (b). \citet{vilhes} study normalisation in ``causal'' models, where causal means free of future leakage.
+None of these considers treatment effects.
+
+\paragraph{Causal use of sequence models.} Models for counterfactual outcomes over time include CRN \citep{crn}, the Causal Transformer \citep{ct} and IGC-Net \citep{igcnet};
+\citet{huang} question the value of balancing in this setting. \citet{bai} shows that pretrained forecasters answer what-if queries with associations, and
+\citet{hong} that forecast accuracy says little about the predicted effect of price. There the model does not use the confounder; here, preprocessing has removed it.
+
+We found no earlier work on window normalisation and treatment effects in a documented search of 652 records. The protocol and its limits are in the code repository.
 
 \section{Limitations}
 Assignment is simulated, or induced by selection, in every study except NSW, and NSW is too small to be informative.
-The X5 source does not document randomisation; we infer it from balance in pre-treatment covariates (joint test $p=0.53$).
+The X5 organisers do not document how customers were assigned. The data are consistent with randomisation: 49.98\% were treated, pre-treatment covariates are balanced
+(joint test $p=0.53$), a classifier cannot predict treatment from them (AUC 0.501, $p=0.45$), and \citet{rafla} report the same conclusion from their own test. The data have also
+been used as trial data by \citet{connolly}. Assignment based on unrecorded variables cannot be excluded. We found no licence for these data and do not redistribute them.
 Intervals on real data cover assignment, sampling and fold splits for a fixed dataset, not a new population. When the two statistics were
 placed beside 768 embedding features, the model largely ignored them; we compressed the embeddings to 16 components, chosen by held-out loss on a separate
 seed. The CRN-style and Causal Transformer results use our training loop and no new hyperparameter search. We consider one decision per

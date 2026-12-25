@@ -1,0 +1,26 @@
+date,source,query,total_hits,retrieved
+2026-12-25,openalex,"(""instance normalization"" OR ""reversible instance normalization"" OR RevIN) AND (""treatment effect"" OR counterfactual OR ""causal effect"" OR confounding OR confounder)",6,6
+2026-12-25,openalex,"(""window normalization"" OR ""per-window normalization"" OR ""series-wise normalization"" OR ""local normalization"") AND (""treatment effect"" OR ""causal effect"" OR confounding)",1,1
+2026-12-25,openalex,"(normalization OR standardization OR preprocessing) AND ""time series"" AND (""confounding bias"" OR ""omitted variable bias"" OR ""hidden confounding"")",4,4
+2026-12-25,openalex,"(preprocessing OR ""feature scaling"" OR normalization) AND (""treatment effect estimation"" OR ""causal effect estimation"") AND (bias OR identifiability)",16,16
+2026-12-25,openalex,"(ipsatization OR ""within-person standardization"" OR ""within-subject standardization"" OR ""person-mean centering"") AND (confounding OR ""causal effect"")",3,3
+2026-12-25,openalex,"(""within-person centering"" OR ""group mean centering"" OR ""cluster mean centering"") AND (""time-varying confounding"" OR confounder)",6,6
+2026-12-25,openalex,"(""representation-induced confounding"" OR ""confounding information loss"" OR ""loss of confounding information"")",2,2
+2026-12-25,openalex,"(""time series foundation model"" OR ""time-series foundation model"" OR ""pretrained forecasting model"") AND (""treatment effect"" OR ""causal effect"" OR counterfactual OR intervention)",66,66
+2026-12-25,openalex,"(scale-invariant OR ""scale invariance"" OR ""affine invariant"") AND (""treatment effect"" OR ""causal inference"") AND (""time series"" OR longitudinal)",14,14
+2026-12-25,openalex,"(""batch effect correction"" OR ""global signal regression"" OR ""library size normalization"") AND confounding AND (""causal inference"" OR ""treatment effect"")",1,1
+2026-12-25,openalex,"(embedding OR embeddings OR ""pretrained representation"") AND ""sufficient"" AND confounding AND ""treatment effect"" AND (""time series"" OR longitudinal OR text)",5,5
+2026-12-25,openalex,"(""difference-in-differences"" OR ""fixed effects"") AND (""lagged outcome"" OR ""lagged dependent variable"") AND ""selection on"" AND outcome AND (bias OR bracketing)",0,0
+2026-12-25,openalex,"(normalisation OR standardisation) AND (""treatment effect"" OR ""causal effect"") AND (""time series"" OR ""panel data"")",125,125
+2026-12-25,cites:RevIN,"""treatment effect"" OR counterfactual OR ""causal effect"" OR confounding OR confounder OR interventional",5,5
+2026-12-25,cites:RICB,"""time series"" OR longitudinal OR normalization OR preprocessing OR sequence",8,8
+2026-12-25,cites:CausalTransformer,"normalization OR scaling OR preprocessing OR ""foundation model"" OR pretrained",48,48
+2026-12-25,arxiv,"abs:""instance normalization"" AND (abs:""treatment effect"" OR abs:counterfactual OR abs:confounding OR abs:confounder)",1,1
+2026-12-25,arxiv,abs:RevIN AND (abs:causal OR abs:intervention OR abs:counterfactual OR abs:covariate),1,1
+2026-12-25,arxiv,"abs:normalization AND abs:""time series"" AND (abs:confounding OR abs:confounder OR abs:""treatment effect"")",12,12
+2026-12-25,arxiv,"abs:preprocessing AND (abs:""treatment effect"" OR abs:""causal effect"") AND (abs:bias OR abs:confounding)",8,8
+2026-12-25,arxiv,"abs:""foundation model"" AND abs:""time series"" AND (abs:""treatment effect"" OR abs:""causal effect"" OR abs:interventional)",38,38
+2026-12-25,arxiv,"abs:standardization AND abs:confounding AND (abs:longitudinal OR abs:""time series"")",51,51
+2026-12-25,arxiv,"abs:""representation"" AND abs:""confounding bias"" AND (abs:""treatment effect"" OR abs:CATE)",6,6
+2026-12-25,arxiv,"abs:""scale information"" AND abs:""time series"" AND abs:normalization",1,1
+2026-12-25,arxiv,"abs:""over-stationarization"" OR abs:""over-stationary""",31,31

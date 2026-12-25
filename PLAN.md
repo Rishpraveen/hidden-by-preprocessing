@@ -14,13 +14,14 @@
 - E1: controlled simulator with known effects; measured bias against the formula.
 - E2: standard tumour-growth benchmark, counterfactual error by confounding strength.
 - E3: GRU and Transformer backbones, multiple seeds, confidence intervals.
-- E4: semi-synthetic shop sales with a frozen foundation model (done); X5 randomised trial with induced confounding (running).
-- E5: CRN-style baseline (done), official Causal Transformer network (running); G-Transformer (later).
+- E4: semi-synthetic shop sales with a frozen foundation model (done); X5 marketing trial with induced confounding (done).
+- E5: CRN-style baseline (done), official Causal Transformer network (done); G-Transformer (later).
 
 ## What would sink it
 - E1 bias does not follow the formula.
 - E2 shows no practical harm: then the paper is about when RevIN is safe.
-- A closer prior paper. Nearest known: Melnychuk et al. ICLR 2024 (representation-induced confounding bias).
+- A closer prior paper. Search done 2026-12-25, none found; nearest are listed in paper/literature/REVIEW.md. Repeat before submission.
+- X5 permission: no licence found, see paper/X5_PROVENANCE.md.
 
 ## Scope decisions
 - Drop the RAG demo and the "causal memory" name; neither is supported by evidence.
