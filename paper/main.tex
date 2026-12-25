@@ -96,6 +96,22 @@ Let $R^2=1-\E[\mathrm{Var}(\ell\mid Z)]$ be the share of level variance explaine
 For binary $A$, $\E[\ell\mid1,z]-\E[\ell\mid0,z]=\mathrm{Cov}(\ell,A\mid z)/[e(z)\{1-e(z)\}]$. By Cauchy--Schwarz the covariance is at most
 $\sqrt{\mathrm{Var}(\ell\mid z)\,e(z)\{1-e(z)\}}$ in absolute value. Average over $Z$ and apply Cauchy--Schwarz again.
 \end{proof}
+
+\begin{proposition}[Plans of $K$ decisions]\label{p:plan}
+Before decision $k$ a block with normalised part $Z_k$ and level $L_k$ is observed, and $L_{k+1}=L_k+\delta A_k$, so treatment changes the level that
+drives later treatment. Let $P(A_k=1\mid\cdot)=\pi(L_k,Z_k)$, let $\bar Z=(Z_1,\dots,Z_K)$ be independent of $L_1$ and of the randomness in treatment, and let
+$Y=g(\bar Z)+\tau\sum_kA_k+\beta L_{K+1}+\varepsilon$. Sequential regression (g-computation) that conditions on past treatments and normalised blocks
+only estimates the effect of always against never treating with bias $\beta\Delta_K$, where
+\[\Delta_K=\E_{\bar Z}\{\E[L_1\mid A_1=\dots=A_K=1,\bar Z]-\E[L_1\mid A_1=\dots=A_K=0,\bar Z]\}.\]
+If $\pi$ is strictly increasing in level, then $\Delta_K$ is strictly increasing in $K$.
+\end{proposition}
+\begin{proof}
+For a constant plan $a$, $\E[Y\mid\bar A=a,\bar Z]=g(\bar Z)+K a(\tau+\beta\delta)+\beta\E[L_1\mid\bar A=a,\bar Z]$. Past treatments depend only on
+$L_1$, earlier blocks and independent randomness, so $Z_{k+1}$ is independent of them given earlier blocks, and the iterated expectations average this
+expression over the law of $\bar Z$. The difference between plans is $K(\tau+\beta\delta)$, the true effect, plus $\beta\Delta_K$. One more treated decision multiplies the
+conditional density of $L_1$ by an increasing function of $L_1$, which raises its mean; one more untreated decision lowers it.
+\end{proof}
+The doubly robust version has the same limit when both nuisance models are correct given this reduced history. At $K=1$ the result is Proposition~\ref{p:add}.
 $R^2$ can be estimated from histories alone, so the bound can be checked before outcomes are used. An estimate from a fitted model is a
 lower estimate of the true $R^2$ up to sampling error, which makes the bound conservative. The bound covers the additive level effect of
 Propositions~\ref{p:add} and~\ref{p:revin}.
@@ -116,7 +132,7 @@ scratch have the same architecture and parameter count in every arm. Cells show 
 Figure~\ref{f:controlled} compare Propositions~\ref{p:add} and~\ref{p:revin} with trained networks.
 Setting $\gamma=0$ or $\beta=0$ removes the bias. Repair (b) is only partial at $\gamma=1.5$ with 4{,}000 units.
 \begin{table}[t]\centering\small
-\caption{Controlled simulator: predicted / measured bias. The true effect is 1 for $z$-scoring and about 5.7 for RevIN. Five seeds for GRU, three for Transformer.}\label{t:controlled}
+\caption{Controlled simulator: predicted / measured bias. The true effect is 1 for $z$-scoring and about 5.7 for RevIN. Five seeds.}\label{t:controlled}
 \input{tables/controlled.tex}\end{table}
 \begin{figure}[t]\centering\includegraphics[width=.95\linewidth]{../results/fig_controlled.png}
 \caption{Measured bias (points) and predicted bias (line), GRU backbone, plug-in estimator.}\label{f:controlled}\end{figure}

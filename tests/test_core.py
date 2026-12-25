@@ -118,3 +118,24 @@ def test_leakage_bound_holds_and_tightens():
         bound = np.sqrt(1 - rho ** 2) * np.sqrt((1 / (e * (1 - e))).mean())
         assert 0 < d <= bound and d < prev
         prev = d
+
+
+def test_sequence_theory_matches_single_decision_and_simulation():
+    from normcausal import sequence as q
+    from normcausal.theory import delta
+    assert abs(q.predicted(1, 1.0) - delta(1.0)) < 0.01
+    # Without neural networks: average level by plan, adjusting for the normalised blocks with their exact plan probability.
+    K, g, n = 3, 1.0, 400000
+    x, a, y, truth = q.simulate(n, K, g, seed=5)
+    z = ((x - x.mean(2, keepdims=True)) / x.std(2, keepdims=True))[:, :, -1]
+    nodes, w = np.polynomial.hermite_e.hermegauss(40)
+    est = []
+    for plan in (1, 0):
+        idx = (a == plan).all(1)
+        like = np.tile(w / w.sum(), (idx.sum(), 1))
+        for k in range(K):
+            p = q.sigmoid(g * (nodes[None] + q.FEEDBACK * plan * k) + 0.5 * z[idx, k][:, None])
+            like *= p if plan else 1 - p
+        v = 1 / like.sum(1)                               # 1 / P(plan | normalised blocks)
+        est.append((v * y[idx]).sum() / v.sum())
+    assert abs((est[0] - est[1] - truth) - q.predicted(K, g)) < 0.03

@@ -37,7 +37,21 @@ def effect_table(name, files, cols, scale=1, d=3):
     write(name, "Adjustment & " + " & ".join(cols.values()), rows, "l" + "r" * len(cols))
 
 
+def sequence_table():
+    d = pd.read_csv("results/sequence.csv")
+    d = d[d.gamma == 1.0]
+    rows = []
+    for K, g in d.groupby("K"):
+        c = lambda arm, est: cell(g[(g.arm == arm) & (g.estimator == est)].bias, 2)
+        rows.append([str(K), f"{g.truth.iloc[0]:.1f}", f"{g[g.arm == 'instance'].predicted.iloc[0]:.2f}", c("instance", "plug-in"), c("instance", "doubly robust"),
+                     c("instance+stats", "plug-in"), c("instance+stats", "doubly robust"), c("global", "plug-in")])
+    write("sequence.tex", " & & & \\multicolumn{2}{c}{Window $z$-score} & \\multicolumn{2}{c}{$z$-score + statistics} & Global \\\\\n"
+          "$K$ & Effect & Predicted & regression & doubly robust & regression & doubly robust & regression", rows, "rrrrrrrr")
+
+
 def main():
+    if os.path.exists("results/sequence.csv"):
+        sequence_table()
     os.makedirs(OUT, exist_ok=True)
     c = pd.read_csv("results/table_controlled.csv")
     rows = []

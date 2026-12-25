@@ -65,6 +65,7 @@ def main():
     ap.add_argument("exp", choices=["controlled", "tumour"])
     ap.add_argument("--backbone", default="gru")
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--first-seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--n", type=int, default=4000)
     ap.add_argument("--epochs", type=int, default=30)
@@ -73,11 +74,11 @@ def main():
     o = ap.parse_args()
     if o.exp == "controlled":
         grid = [(g, 1.0) for g in (0.0, 0.5, 1.0, 1.5)] + [(1.5, 0.0)]
-        jobs = [(y, g, b, o.backbone, s, o.n, o.epochs) for s in range(o.seeds)
+        jobs = [(y, g, b, o.backbone, s, o.n, o.epochs) for s in range(o.first_seed, o.seeds)
                 for y in ("exogenous", "next") for g, b in grid]
         fn = run_controlled
     else:
-        jobs = [(g, o.backbone, s, o.n, o.epochs) for s in range(o.seeds) for g in (0, 4, 8)]
+        jobs = [(g, o.backbone, s, o.n, o.epochs) for s in range(o.first_seed, o.seeds) for g in (0, 4, 8)]
         fn = run_tumour
     if o.smoke:
         jobs = jobs[-1:]

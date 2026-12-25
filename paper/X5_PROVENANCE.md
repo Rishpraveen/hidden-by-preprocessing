@@ -15,6 +15,10 @@ Checked 2026-12-25.
 
 **What we do:** publish aggregate results and code only; never redistribute the data or customer-level output; point to the source. Ask X5 for written permission (letter below). If a venue needs a licence, move X5 to an appendix or drop it: the shop-sales and simulated results stand without it.
 
+**Permission status (2026-12-25):** the author reports that X5 told their supervisor the use is okay. Reported scope: use in a published academic paper with
+aggregate results only. Not yet seen in writing; preferred citation and the assignment method are unconfirmed. Until a written reply is on file, the paper keeps saying that no licence was found.
+Once it is, replace that sentence with: "X5 gave written permission to use these data for this paper; we do not redistribute them."
+
 ## Randomisation: not documented, but strongly supported
 | Evidence | Result |
 |---|---|
