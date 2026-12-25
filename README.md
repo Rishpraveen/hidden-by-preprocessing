@@ -21,6 +21,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 .venv/bin/python -m normcausal.ct_official --epochs 40                # needs CT_REPO checkout
 .venv/bin/python -m normcausal.leakage
 .venv/bin/python -m normcausal.x5_randomisation
+.venv/bin/python -m normcausal.lsa_check                              # needs explore/natural_data/src/{get_laus,prep_lsa}.py first
 .venv/bin/python -m normcausal.analyse && .venv/bin/python -m normcausal.paper_tables
 cd paper && tectonic main.tex
 ```
@@ -32,4 +33,5 @@ The tumour simulator follows Geng et al. (2017), with constants and treatment po
 ## Data (not included)
 - Online Retail II: https://archive.ics.uci.edu/dataset/502 (combined sheets saved as `data/retail.parquet`)
 - NSW, CPS, PSID: https://users.nber.org/~rdehejia/data/ (into `data/nsw/`)
+- Labor Surplus Areas: lists from dol.gov, unemployment from BLS via DBnomics (ODbL), poverty from Census SAIPE. Steps in explore/natural_data/REPORT.md
 - X5 RetailHero: scikit-uplift-data release `x5-v1` (into `data/x5/`). No licence found; do not redistribute. See [paper/X5_PROVENANCE.md](paper/X5_PROVENANCE.md).

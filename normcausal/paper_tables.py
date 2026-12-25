@@ -70,11 +70,25 @@ def placebo_table():
           "Data & Input & from placebo & actual bias & from placebo & actual bias", rows, "llrrrr")
 
 
+def lsa_table():
+    d = pd.read_csv("explore/natural_data/results.csv")
+    d = d[(d.study == "A") & (d.kind == "estimate")]
+    lab = {"none": "No adjustment", "raw": "Raw window", "z": "Window $z$-score", "z+stats": "$z$-score + statistics", "revin": "RevIN (normalised loss)",
+           "emb": "Frozen Chronos-Bolt", "emb+stats": "Frozen Chronos-Bolt + statistics"}
+    rows = []
+    for a, l in lab.items():
+        q = lambda y, k: d[(d.arm == a) & (d.outcome == y) & (d.learner == k)].iloc[0]
+        rows.append([l] + [f"{v.est:.2f} {{\\scriptsize[{v.lo:.2f}, {v.hi:.2f}]}}" for y in ("Y1 unemployment", "Y2 poverty") for k in ("linear", "boosted") for v in [q(y, k)]])
+    write("lsa.tex", " & \\multicolumn{2}{c}{Unemployment} & \\multicolumn{2}{c}{Poverty} \\\\\n"
+          "Adjustment & linear & boosted trees & linear & boosted trees", rows, "lrrrr")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     sequence_table()
     control_table()
     placebo_table()
+    lsa_table()
     c = pd.read_csv("results/table_controlled.csv")
     rows = []
     for out, arm in (("exogenous", "instance"), ("next", "revin"), ("next", "revin-denorm")):

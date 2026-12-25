@@ -20,6 +20,8 @@
 - E6: plans of several decisions (done). E7: placebo check that predicts the bias (done). E8: tumour control with a random final decision (done).
 - E9: audit of 56 public projects, explore/practice_audit (done; a person must check the six local cases).
 
+- E10: Labor Surplus Areas, a federal rule that assigns by a 24-month mean; true effect zero, nothing simulated (done, explore/natural_data, second estimate in normcausal/lsa_check.py).
+
 ## Corrections made on 2026-12-25
 - The RevIN formula assumed a loss on the normalised target; the usual loss after de-normalising has factor E[s]^2/E[s^2] <= 1.
 - RevIN is not safe just because the outcome moves with level: the effect must also scale with volatility.

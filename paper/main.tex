@@ -20,9 +20,10 @@ level is a confounder that is present in the data but removed before the model s
 reversible instance normalisation (RevIN), for one decision and for plans of several, and the formulas match trained networks. Doubly robust estimation does not remove
 the bias when both nuisance models see normalised input. Returning two statistics per window to the model does. RevIN is safe only under narrow conditions, and it can
 misstate an effect even when treatment is randomised. A placebo check, with the pre-treatment level as the outcome, reveals the hidden confounding before outcomes are used.
-On real shop sales with simulated treatment, adjusting with frozen embeddings from a pretrained forecaster leaves a bias of twice the true effect. In a
+In a federal programme whose rule assigns treatment by a 24-month mean, normalised input produces a spurious 3.5-point rise in unemployment from a list that had not yet taken effect, and
+embeddings from a frozen pretrained forecaster do the same. In a
 marketing trial with 200{,}039 customers, real treatments and confounding induced by subsampling, doubly robust estimates from normalised input are inflated
-by about 40\% with a trained network and 80\% with frozen embeddings; the two statistics remove most of the error. A small job-training study is inconclusive.
+by about 40\% with a trained network and 80\% with frozen embeddings. The two statistics remove most of the error in both.
 \end{abstract}
 
 \section{Introduction}
@@ -43,7 +44,7 @@ not random; the protocol and the evidence for each project are in the code repos
 (i) A closed-form bias for window $z$-scoring and RevIN, with conditions under which each is harmless, and its extension to plans of several decisions.
 (ii) A bound on the bias, and a placebo check that estimates the hidden confounding before outcomes are used.
 (iii) A demonstration that double robustness alone does not help, and two repairs.
-(iv) Experiments on simulated, semi-synthetic and trial data, including a frozen pretrained model and the published
+(iv) Evidence from a real federal rule with nothing simulated, from a marketing trial, and from simulated and semi-synthetic data, including a frozen pretrained model and the published
 Causal Transformer network.
 
 \section{Setup}
@@ -175,6 +176,23 @@ Doubly robust estimation does not help, while adding the statistics of each bloc
 \caption{Plans of $K$ decisions, $\gamma=1$: bias of the effect of always against never treating. Five seeds of 8{,}000 units.}\label{t:sequence}
 \input{tables/sequence.tex}\end{table}
 
+\paragraph{A federal unemployment rule.} Here neither treatment nor confounding is simulated or induced. Each year the US Department of Labor lists areas as Labor Surplus Areas if their mean
+unemployment over the previous two calendar years is at least 20\% above the national rate, with a floor and a ceiling \citep{lsa}. Listed areas get preference in federal contracts from 1 October.
+The rule therefore assigns treatment by the mean of a 24-month window, which is what window normalisation deletes. Our outcome is unemployment from January to June, after the window and before the list
+takes effect, so the true effect is exactly zero. We use 23{,}314 county-years, of which 3{,}449 were listed. Because a threshold leaves almost no overlap given the raw window, we use a cross-fitted partially linear model within each fiscal year.
+The design, including what would count against us, was written down before any estimate; two lists that do not follow the published rule were then dropped, also before any estimate, and keeping them does not change the conclusion.
+
+After $z$-scoring, a list that did not yet exist appears to raise unemployment by about 3.5 points, as much as with no adjustment at all, and the frozen forecaster does no better (Table~\ref{t:lsa}). The formula of
+Proposition~\ref{p:add} predicts 3.37 for the linear learner. The raw window and the two statistics bring the estimate to within 0.15 of zero. Counties within two points of the threshold show the same pattern (1.75 against $-0.06$, linear).
+RevIN is close to zero for unemployment, which it should be, since next year's rate moves with this year's. For poverty, which is on another scale, it is wrong by more than 3 points in the \emph{opposite} direction. Proposition~\ref{p:revin} does not predict that; its assumption that
+$s$ is independent of level fails here (correlation 0.53). A second analysis with other estimators gives 3.15 and 3.27 for $z$-scoring, but with extremely randomised trees the statistics leave 0.59: the repair works only as well as the learner uses them.
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Labor Surplus Areas: estimated effect in percentage points on outcomes measured before the list takes effect (true effect 0), with 95\% intervals clustered by state.}\label{t:lsa}
+\input{tables/lsa.tex}\end{table}
+
+In a grocery panel \citep{completejourney}, a retailer chose which of 2{,}096 households received three coupon campaigns. For spending in the four weeks \emph{before} each campaign, $z$-scoring gives a spurious effect of 1.21 on the log scale with a linear learner and 0.59 with
+boosted trees; the statistics reduce these to 0.19 and 0.24. Raw input is not at zero either (0.21 and 0.23), probably because selection also used those weeks, so this study compares inputs and is not a clean null.
+
 \paragraph{Shop sales.} Online Retail II \citep{retail} gives 34{,}271 windows of 32 weeks for 2{,}897 products. Histories and next-week
 outcomes are real; treatment assignment and an added effect of 0.2 are simulated. We train a GRU and, separately, small heads on
 frozen embeddings from Chronos-Bolt (the \texttt{tiny} checkpoint), which change by less than $10^{-5}$ when a window is shifted and rescaled. Using $z$-scored input or the
@@ -233,7 +251,8 @@ None of these considers treatment effects.
 We found no earlier work on window normalisation and treatment effects in a documented search of 652 records. The protocol and its limits are in the code repository.
 
 \section{Limitations}
-Assignment is simulated, or induced by selection, in every study except NSW, and NSW is too small to be informative.
+Assignment is simulated, or induced by selection, in every study except the federal rule, the grocery panel and NSW. In the first two the true effect is zero, so they show bias but not recovery of a real effect; NSW is too small to be informative.
+The unemployment series are today's revisions of the figures used at the time; the rule recomputed from them agrees with 99\% of the listings.
 The X5 organisers do not document how customers were assigned. The data are consistent with randomisation: 49.98\% were treated, pre-treatment covariates are balanced
 (joint test $p=0.53$), a classifier cannot predict treatment from them (AUC 0.501, $p=0.45$), and \citet{rafla} report the same conclusion from their own test. The data have also
 been used as trial data by \citet{connolly}. Assignment based on unrecorded variables cannot be excluded. We found no licence for these data and do not redistribute them.
