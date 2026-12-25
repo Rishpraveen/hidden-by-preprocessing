@@ -2,7 +2,8 @@
 
 **Claim.** Per-window normalisation (z-score, RevIN) deletes level and scale. If level or scale drives both the treatment and the outcome, an *observed* confounder becomes a *hidden* one.
 
-**Origin.** The TCMN prototype does this: it z-scores each 3-price path, so a 1% and a 100% late price rise look identical.
+**Origin.** The TCMN prototype z-scores each 3-price path. If the first two prices are equal, a 1% and a 100% late rise look identical; in general the scaled path explains 37% of the variance in the size of a rise (normcausal/motivation.py).
+The introduction now opens with this example. **Before submission: the TCMN authors must approve the paragraph and supply their names for the citation.**
 
 ## Contributions
 1. Exact bias formula for instance-normalised estimators, and for RevIN.

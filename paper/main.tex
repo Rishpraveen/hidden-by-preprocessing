@@ -35,6 +35,12 @@ Treatment effect estimation has a different requirement: the model must adjust f
 treat large tumours, and shops discount slow products. In both cases the decision depends on \emph{level}, which is exactly
 what window normalisation removes. The analyst has measured the confounder, but the estimator cannot use it.
 
+% Motivating example: needs the TCMN authors' approval before submission (see PLAN.md).
+Our question came from a small prototype, the Temporal Causal Memory Network \citep{tcmn}, which predicts whether an order is cancelled from three successive prices and scales each order's prices by their own mean and
+standard deviation. After that step the paths $(100,100,101)$ and $(100,100,200)$ are identical, although in the prototype's synthetic data the relative size of the last rise drives cancellation, together with the customer's country. On prices
+that we generate in the same way, the scaled path explains only 37\% of the variance in the size of a rise, against 99\% when the mean and standard deviation are given back. There the step weakens the cause itself. We study
+what happens when it removes a confounder, so that the estimated effect of something else is wrong.
+
 The practice exists but is not yet common. In an audit of 56 public projects that estimate effects from time series, 38 used pooled scaling, and six normalised each
 window or series by its own statistics without giving these to the model. None normalised locally and passed them on. One of the six, DoFlow \citep{doflow}, scales each patient's tumour volume by its
 own mean and standard deviation in a benchmark where tumour size drives treatment. This is a statement about its public code, not about the accuracy of its results. One AI reader classified the projects and the sample is

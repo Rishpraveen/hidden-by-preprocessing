@@ -12,6 +12,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 .venv/bin/python -m normcausal.run controlled --denorm --backbone gru --seeds 5 --workers 5    # RevIN with the usual loss; also tumour, transformer
 .venv/bin/python -m normcausal.tumour_control                         # final decision by policy or at random
 .venv/bin/python -m normcausal.sequence --seeds 5 --workers 6         # plans of several decisions
+.venv/bin/python -m normcausal.motivation                             # opening example
 .venv/bin/python -m normcausal.placebo                                # placebo check
 .venv/bin/python -m normcausal.retail --build && .venv/bin/python -m normcausal.retail --encoder chronos   # needs data/retail.parquet
 .venv/bin/python -m normcausal.nsw                                    # needs data/nsw/*.txt
