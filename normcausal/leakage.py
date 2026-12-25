@@ -20,6 +20,26 @@ def r2(x, groups=None, n=20000, seed=0):
     return r2_score(m[te], f.predict(Z[te]))
 
 
+def x5_embeddings():
+    """Same question for frozen Chronos-Bolt embeddings of X5, before and after compression."""
+    from sklearn.linear_model import Ridge
+
+    from .retail import compress
+    X = np.load("data/x5/weekly.npz")["X"]
+    i = np.sort(np.random.default_rng(0).permutation(len(X))[:20000])
+    E, m = np.load("data/x5/chronos.npy", mmap_mode="r")[i], X[i].mean(1)
+    tr = np.random.default_rng(1).random(len(i)) < 0.7
+    Z = (E - E[tr].mean(0)) / (E[tr].std(0) + 1e-6)
+    out = [("all embedding features, ridge", r2_score(m[~tr], Ridge(100).fit(Z[tr], m[tr]).predict(Z[~tr])))]
+    for k in (16, 64):
+        pc = compress(E, np.flatnonzero(tr), k)
+        f = HistGradientBoostingRegressor(max_iter=300, random_state=0).fit(pc[tr], m[tr])
+        out.append((f"{k} components, boosted", r2_score(m[~tr], f.predict(pc[~tr]))))
+    t = pd.DataFrame(out, columns=["x5_input", "r2_level"])
+    t.to_csv("results/table_leakage_chronos.csv", index=False)
+    print(t.round(3).to_string(index=False))
+
+
 def main():
     r, q = np.load("data/retail_windows.npz"), np.load("data/x5/weekly.npz")
     t = pd.DataFrame([("controlled simulator", r2(controlled(20000, 1, 1).x)),
@@ -28,6 +48,7 @@ def main():
                       ("X5 shoppers", r2(q["X"][:, :, None]))], columns=["dataset", "r2_level_from_normalised_window"])
     t.to_csv("results/table_leakage.csv", index=False)
     print(t.round(3).to_string(index=False))
+    x5_embeddings()
 
 
 if __name__ == "__main__":

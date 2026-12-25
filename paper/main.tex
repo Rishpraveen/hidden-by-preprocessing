@@ -21,8 +21,8 @@ is affine-equivariant, and bound the bias by how well the normalised window stil
 robust estimation does not remove the bias when both nuisance models see normalised input. Returning two statistics per
 window to the model does. The formula matches simulations with two backbones. On real shop sales, adjusting with frozen
 embeddings from a pretrained forecaster leaves a bias of twice the true effect, while RevIN is nearly harmless. In a
-marketing trial with 200{,}039 customers, real treatments and confounding induced by subsampling, frozen embeddings nearly double the
-estimated effect and the two statistics remove most of the error. A small job-training study is inconclusive.
+marketing trial with 200{,}039 customers, real treatments and confounding induced by subsampling, normalised input inflates the
+estimated effect by about 40\% with a trained network and 95\% with frozen embeddings; the two statistics remove most of the error. A small job-training study is inconclusive.
 \end{abstract}
 
 \section{Introduction}
@@ -139,15 +139,18 @@ correlation of only $-0.06$ with the RevIN-normalised outcome.
 \paragraph{Randomised marketing trial.} X5 RetailHero contains 200{,}039 customers, 16 weeks of spending before a message, and a real
 purchase outcome. The trial effect is 3.3 percentage points (standard error 0.22). We induce confounding by RCT rejection sampling
 \citep{keith}, which removes customers so that treatment depends on level but preserves the covariate distribution and the effect.
-With frozen embeddings the estimated effect is nearly twice the trial effect (Table~\ref{t:x5}); the bias grows with $\gamma$ and is
+The estimated effect is inflated by 1.4 points with a trained GRU and by 3.2 points, nearly the size of the trial effect
+itself, with frozen embeddings (Table~\ref{t:x5}); the bias grows with $\gamma$ and is
 absent at $\gamma=0$. The outcome is not a future value of the series, so RevIN does not apply.
 \begin{table}[t]\centering\small
-\caption{X5 trial, $\gamma=1$: bias in percentage points for a trial effect of 3.3. Plug-in unless marked. Ten seeds of 80{,}000 customers for Chronos-Bolt.}\label{t:x5}
+\caption{X5 trial, $\gamma=1$: bias in percentage points for a trial effect of 3.3. Plug-in unless marked. Five seeds of 40{,}000 customers for GRU, ten of 80{,}000 for Chronos-Bolt.}\label{t:x5}
 \input{tables/x5.tex}\end{table}
 
 \paragraph{Leakage.} The held-out $R^2$ of level given the normalised window is 0.00 in the controlled simulator, 0.56 for
 tumour growth, 0.63 for shop sales and 0.91 for X5, where weeks without spending reveal low spenders. Relative to the unadjusted bias, $z$-scoring leaves
 about 40\% in shop sales and 18\% in X5 (Chronos-Bolt), an ordering in line with Proposition~\ref{p:bound}.
+Within X5, level is less recoverable from the embeddings (0.86, or 0.83 after our compression to 16 components) than from the
+normalised window itself (0.91), which is consistent with the larger bias of the frozen model. The compression therefore accounts for some of that bias.
 
 \paragraph{Job training.} We combine trained men from the NSW experiment \citep{lalonde,dw} with survey controls. Overlap matters in these data
 \citep{imbensxu}, so all arms share one trimmed sample. The design was fixed before estimates were seen. Table~\ref{t:nsw} is inconclusive:
