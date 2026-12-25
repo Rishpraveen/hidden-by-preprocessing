@@ -2,16 +2,29 @@
 
 When does instance normalisation (per-window z-score, RevIN) turn an observed confounder into a hidden one in causal sequence models?
 
-Status: early experiments. See [PLAN.md](PLAN.md).
+Paper draft: [paper/main.pdf](paper/main.pdf). Scope and open items: [PLAN.md](PLAN.md).
 
 ```bash
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q
 .venv/bin/python -m normcausal.run controlled --backbone gru --seeds 5 --workers 5
 .venv/bin/python -m normcausal.run tumour --backbone gru --seeds 5 --workers 5
-.venv/bin/python -m normcausal.analyse
+.venv/bin/python -m normcausal.retail --build && .venv/bin/python -m normcausal.retail --encoder chronos   # needs data/retail.parquet
+.venv/bin/python -m normcausal.nsw                                    # needs data/nsw/*.txt
+.venv/bin/python -m normcausal.x5_prepare && .venv/bin/python -m normcausal.x5 --embed
+.venv/bin/python -m normcausal.x5 --encoder chronos --n 80000 --seeds 10
+.venv/bin/python -m normcausal.x5 --encoder gru --n 40000 --seeds 5 --workers 6
+.venv/bin/python -m normcausal.ct_official --epochs 40                # needs CT_REPO checkout
+.venv/bin/python -m normcausal.leakage
+.venv/bin/python -m normcausal.analyse && .venv/bin/python -m normcausal.paper_tables
+cd paper && tectonic main.tex
 ```
 
 The question came from the TCMN prototype (github.com/Reyaz20/TemporalCausalMemoryNetworks); none of its code is included.
 The tumour simulator follows Geng et al. (2017), with constants and treatment policy taken from the MIT-licensed
 [CausalTransformer](https://github.com/Valentyn1997/CausalTransformer) code.
+
+## Data (not included)
+- Online Retail II: https://archive.ics.uci.edu/dataset/502 (combined sheets saved as `data/retail.parquet`)
+- NSW, CPS, PSID: https://users.nber.org/~rdehejia/data/ (into `data/nsw/`)
+- X5 RetailHero: scikit-uplift-data release `x5-v1` (into `data/x5/`). No licence found; do not redistribute.

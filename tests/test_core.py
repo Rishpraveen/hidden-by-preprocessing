@@ -101,3 +101,20 @@ def test_rejection_sampling_keeps_covariates_and_effect_but_confounds():
     assert y[k][a[k] == 1].mean() - y[k][a[k] == 0].mean() > 2                     # naive is confounded
     ak, yk, pk = a[k], y[k], p[k]
     assert (ak * yk / pk - (1 - ak) * yk / (1 - pk)).mean() == pytest.approx(1, abs=0.04)   # truth recovered
+
+
+def test_leakage_bound_holds_and_tightens():
+    """|E_z[E[l|1,z]-E[l|0,z]]| <= sqrt(1-R2) * sqrt(E[1/(e_z(1-e_z))]) for standardised l."""
+    rng = np.random.default_rng(1)
+    n = 400000
+    prev = np.inf
+    for rho in (0.0, 0.6, 0.95):                        # corr(shape, level); R2 = rho^2
+        z = rng.normal(size=n)
+        l = rho * z + np.sqrt(1 - rho ** 2) * rng.normal(size=n)
+        a = rng.random(n) < sigmoid(1.5 * l + 0.3 * z)
+        bins = np.digitize(z, np.quantile(z, np.linspace(0, 1, 101)[1:-1]))
+        e = np.array([a[bins == b].mean() for b in range(100)])
+        d = np.mean([l[(bins == b) & a].mean() - l[(bins == b) & ~a].mean() for b in range(100)])
+        bound = np.sqrt(1 - rho ** 2) * np.sqrt((1 / (e * (1 - e))).mean())
+        assert 0 < d <= bound and d < prev
+        prev = d
