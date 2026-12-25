@@ -73,69 +73,99 @@ next,gru,0.0,1.5,aipw,global,0.0,0.336,0.138,5
 next,gru,0.0,1.5,aipw,instance+stats,0.0,0.189,0.103,5
 next,gru,0.0,1.5,aipw,revin,0.0,0.04,0.161,5
 next,gru,0.0,1.5,aipw,revin + stats propensity,0.0,0.049,0.103,5
+next,gru,0.0,1.5,aipw,revin-denorm,0.0,0.045,0.146,5
+next,gru,0.0,1.5,aipw,revin-denorm + stats propensity,0.0,0.053,0.098,5
 next,gru,0.0,1.5,plug-in,global,0.0,0.527,0.118,5
 next,gru,0.0,1.5,plug-in,instance+stats,0.0,0.529,0.256,5
 next,gru,0.0,1.5,plug-in,revin,0.0,0.04,0.146,5
+next,gru,0.0,1.5,plug-in,revin-denorm,0.0,0.012,0.245,5
 next,gru,1.0,0.0,aipw,global,0.0,-0.033,0.131,5
 next,gru,1.0,0.0,aipw,instance+stats,0.0,0.037,0.174,5
 next,gru,1.0,0.0,aipw,revin,-0.0,0.086,0.282,5
 next,gru,1.0,0.0,aipw,revin + stats propensity,0.0,0.066,0.205,5
+next,gru,1.0,0.0,aipw,revin-denorm,-0.0,0.09,0.305,5
+next,gru,1.0,0.0,aipw,revin-denorm + stats propensity,0.0,0.078,0.219,5
 next,gru,1.0,0.0,plug-in,global,0.0,-0.078,0.102,5
 next,gru,1.0,0.0,plug-in,instance+stats,0.0,0.082,0.198,5
 next,gru,1.0,0.0,plug-in,revin,-0.0,0.075,0.427,5
+next,gru,1.0,0.0,plug-in,revin-denorm,-0.0,-0.021,0.324,5
 next,gru,1.0,0.5,aipw,global,0.0,-0.028,0.196,5
 next,gru,1.0,0.5,aipw,instance+stats,0.0,0.045,0.184,5
 next,gru,1.0,0.5,aipw,revin,2.368,2.447,0.169,5
 next,gru,1.0,0.5,aipw,revin + stats propensity,0.0,0.152,0.214,5
+next,gru,1.0,0.5,aipw,revin-denorm,2.368,2.451,0.175,5
+next,gru,1.0,0.5,aipw,revin-denorm + stats propensity,0.0,0.151,0.212,5
 next,gru,1.0,0.5,plug-in,global,0.0,-0.043,0.183,5
 next,gru,1.0,0.5,plug-in,instance+stats,0.0,0.147,0.186,5
 next,gru,1.0,0.5,plug-in,revin,3.04,2.946,0.2,5
+next,gru,1.0,0.5,plug-in,revin-denorm,1.844,2.01,0.152,5
 next,gru,1.0,1.0,aipw,global,0.0,0.025,0.271,5
 next,gru,1.0,1.0,aipw,instance+stats,0.0,0.055,0.197,5
 next,gru,1.0,1.0,aipw,revin,4.158,4.184,0.21,5
 next,gru,1.0,1.0,aipw,revin + stats propensity,0.0,0.195,0.413,5
+next,gru,1.0,1.0,aipw,revin-denorm,4.158,4.125,0.156,5
+next,gru,1.0,1.0,aipw,revin-denorm + stats propensity,0.0,0.183,0.38,5
 next,gru,1.0,1.0,plug-in,global,0.0,0.083,0.197,5
 next,gru,1.0,1.0,plug-in,instance+stats,0.0,0.274,0.226,5
 next,gru,1.0,1.0,plug-in,revin,5.338,4.952,0.384,5
+next,gru,1.0,1.0,plug-in,revin-denorm,3.238,3.107,0.352,5
 next,gru,1.0,1.5,aipw,global,0.0,0.386,0.16,5
 next,gru,1.0,1.5,aipw,instance+stats,0.0,0.207,0.126,5
 next,gru,1.0,1.5,aipw,revin,5.335,5.455,0.129,5
 next,gru,1.0,1.5,aipw,revin + stats propensity,0.0,0.732,0.479,5
+next,gru,1.0,1.5,aipw,revin-denorm,5.335,5.423,0.108,5
+next,gru,1.0,1.5,aipw,revin-denorm + stats propensity,0.0,0.687,0.436,5
 next,gru,1.0,1.5,plug-in,global,0.0,0.539,0.188,5
 next,gru,1.0,1.5,plug-in,instance+stats,0.0,0.606,0.287,5
 next,gru,1.0,1.5,plug-in,revin,6.85,6.681,0.467,5
+next,gru,1.0,1.5,plug-in,revin-denorm,4.155,3.975,0.284,5
 next,transformer,0.0,1.5,aipw,global,0.0,0.292,0.132,5
 next,transformer,0.0,1.5,aipw,instance+stats,0.0,0.149,0.106,5
 next,transformer,0.0,1.5,aipw,revin,0.0,0.043,0.148,5
 next,transformer,0.0,1.5,aipw,revin + stats propensity,0.0,0.034,0.125,5
+next,transformer,0.0,1.5,aipw,revin-denorm,0.0,0.069,0.149,5
+next,transformer,0.0,1.5,aipw,revin-denorm + stats propensity,0.0,0.058,0.115,5
 next,transformer,0.0,1.5,plug-in,global,0.0,0.358,0.196,5
 next,transformer,0.0,1.5,plug-in,instance+stats,0.0,0.25,0.161,5
 next,transformer,0.0,1.5,plug-in,revin,0.0,0.039,0.164,5
+next,transformer,0.0,1.5,plug-in,revin-denorm,0.0,0.066,0.267,5
 next,transformer,1.0,0.0,aipw,global,0.0,0.126,0.122,5
 next,transformer,1.0,0.0,aipw,instance+stats,0.0,0.078,0.118,5
 next,transformer,1.0,0.0,aipw,revin,-0.0,0.081,0.3,5
 next,transformer,1.0,0.0,aipw,revin + stats propensity,0.0,0.03,0.187,5
+next,transformer,1.0,0.0,aipw,revin-denorm,-0.0,0.096,0.267,5
+next,transformer,1.0,0.0,aipw,revin-denorm + stats propensity,0.0,0.051,0.183,5
 next,transformer,1.0,0.0,plug-in,global,0.0,-0.04,0.135,5
 next,transformer,1.0,0.0,plug-in,instance+stats,0.0,0.142,0.182,5
 next,transformer,1.0,0.0,plug-in,revin,-0.0,-0.198,0.479,5
+next,transformer,1.0,0.0,plug-in,revin-denorm,-0.0,0.129,0.267,5
 next,transformer,1.0,0.5,aipw,global,0.0,0.095,0.154,5
 next,transformer,1.0,0.5,aipw,instance+stats,0.0,0.082,0.137,5
 next,transformer,1.0,0.5,aipw,revin,2.368,2.453,0.198,5
 next,transformer,1.0,0.5,aipw,revin + stats propensity,0.0,0.406,0.249,5
+next,transformer,1.0,0.5,aipw,revin-denorm,2.368,2.453,0.193,5
+next,transformer,1.0,0.5,aipw,revin-denorm + stats propensity,0.0,0.405,0.252,5
 next,transformer,1.0,0.5,plug-in,global,0.0,0.081,0.292,5
 next,transformer,1.0,0.5,plug-in,instance+stats,0.0,0.163,0.203,5
 next,transformer,1.0,0.5,plug-in,revin,3.04,2.955,0.476,5
+next,transformer,1.0,0.5,plug-in,revin-denorm,1.844,1.982,0.409,5
 next,transformer,1.0,1.0,aipw,global,0.0,0.103,0.318,5
 next,transformer,1.0,1.0,aipw,instance+stats,0.0,0.044,0.215,5
 next,transformer,1.0,1.0,aipw,revin,4.158,4.163,0.234,5
 next,transformer,1.0,1.0,aipw,revin + stats propensity,0.0,0.419,0.276,5
+next,transformer,1.0,1.0,aipw,revin-denorm,4.158,4.144,0.209,5
+next,transformer,1.0,1.0,aipw,revin-denorm + stats propensity,0.0,0.401,0.25,5
 next,transformer,1.0,1.0,plug-in,global,0.0,0.063,0.232,5
 next,transformer,1.0,1.0,plug-in,instance+stats,0.0,0.202,0.27,5
 next,transformer,1.0,1.0,plug-in,revin,5.338,4.993,0.624,5
+next,transformer,1.0,1.0,plug-in,revin-denorm,3.238,3.239,0.576,5
 next,transformer,1.0,1.5,aipw,global,0.0,0.328,0.137,5
 next,transformer,1.0,1.5,aipw,instance+stats,0.0,0.16,0.107,5
 next,transformer,1.0,1.5,aipw,revin,5.335,5.451,0.131,5
 next,transformer,1.0,1.5,aipw,revin + stats propensity,0.0,0.926,0.354,5
+next,transformer,1.0,1.5,aipw,revin-denorm,5.335,5.464,0.117,5
+next,transformer,1.0,1.5,aipw,revin-denorm + stats propensity,0.0,0.881,0.325,5
 next,transformer,1.0,1.5,plug-in,global,0.0,0.378,0.166,5
 next,transformer,1.0,1.5,plug-in,instance+stats,0.0,0.356,0.259,5
 next,transformer,1.0,1.5,plug-in,revin,6.85,6.589,0.272,5
+next,transformer,1.0,1.5,plug-in,revin-denorm,4.155,4.226,0.429,5

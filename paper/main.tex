@@ -16,14 +16,13 @@
 \begin{abstract}
 Sequence models often rescale each input window by its own mean and standard deviation. We show that this step can
 bias treatment effect estimates. If a decision depends on the level of a series, and level also affects the outcome,
-level is a confounder that is present in the data but removed before the model sees it. We derive the resulting bias
-for window $z$-scoring and for reversible instance normalisation (RevIN), show that RevIN is harmless when the outcome
-is affine-equivariant, and bound the bias by how well the normalised window still predicts level. Doubly
-robust estimation does not remove the bias when both nuisance models see normalised input. Returning two statistics per
-window to the model does. The formula matches simulations with two backbones. On real shop sales, adjusting with frozen
-embeddings from a pretrained forecaster leaves a bias of twice the true effect, while RevIN is nearly harmless. In a
-marketing trial with 200{,}039 customers, real treatments and confounding induced by subsampling, normalised input inflates the
-estimated effect by about 40\% with a trained network and 95\% with frozen embeddings; the two statistics remove most of the error. A small job-training study is inconclusive.
+level is a confounder that is present in the data but removed before the model sees it. We derive the bias for window $z$-scoring and for
+reversible instance normalisation (RevIN), for one decision and for plans of several, and the formulas match trained networks. Doubly robust estimation does not remove
+the bias when both nuisance models see normalised input. Returning two statistics per window to the model does. RevIN is safe only under narrow conditions, and it can
+misstate an effect even when treatment is randomised. A placebo check, with the pre-treatment level as the outcome, reveals the hidden confounding before outcomes are used.
+On real shop sales with simulated treatment, adjusting with frozen embeddings from a pretrained forecaster leaves a bias of twice the true effect. In a
+marketing trial with 200{,}039 customers, real treatments and confounding induced by subsampling, doubly robust estimates from normalised input are inflated
+by about 40\% with a trained network and 80\% with frozen embeddings; the two statistics remove most of the error. A small job-training study is inconclusive.
 \end{abstract}
 
 \section{Introduction}
@@ -35,9 +34,14 @@ Treatment effect estimation has a different requirement: the model must adjust f
 treat large tumours, and shops discount slow products. In both cases the decision depends on \emph{level}, which is exactly
 what window normalisation removes. The analyst has measured the confounder, but the estimator cannot use it.
 
+The practice exists but is not yet common. In an audit of 56 public projects that estimate effects from time series, 38 used pooled scaling, and six normalised each
+window or series by its own statistics without giving these to the model. None normalised locally and passed them on. One of the six, DoFlow \citep{doflow}, scales each patient's tumour volume by its
+own mean and standard deviation in a benchmark where tumour size drives treatment. This is a statement about its public code, not about the accuracy of its results. One AI reader classified the projects and the sample is
+not random; the protocol and the evidence for each project are in the code repository.
+
 \paragraph{Contributions.}
-(i) A closed-form bias for window $z$-scoring and RevIN, with conditions under which each is harmless.
-(ii) A bound on the bias in terms of a quantity that can be measured before any effect is estimated.
+(i) A closed-form bias for window $z$-scoring and RevIN, with conditions under which each is harmless, and its extension to plans of several decisions.
+(ii) A bound on the bias, and a placebo check that estimates the hidden confounding before outcomes are used.
 (iii) A demonstration that double robustness alone does not help, and two repairs.
 (iv) Experiments on simulated, semi-synthetic and trial data, including a frozen pretrained model and the published
 Causal Transformer network.
@@ -69,19 +73,22 @@ $\Delta=\E_Z\{\E[\ell\mid A{=}1,Z]-\E[\ell\mid A{=}0,Z]\}$.
 The bias vanishes if level does not affect the outcome ($\beta=0$) or does not affect treatment given shape ($\Delta=0$).
 
 \begin{proposition}[RevIN]\label{p:revin}
-Let $Y=m+s\{g(Z)+\tau_0A\}+c\beta\ell+\varepsilon$, with $s\ind(\ell,Z,A)$ and $\E[\varepsilon\mid A,X]=0$, so $\tau=\tau_0\E[s]$. RevIN regresses
-$(Y-m)/s$ on $(A,Z)$ by least squares and maps predictions back.
+Let $Y=m+s\{g(Z)+\tau_0A\}+c\beta\ell+\varepsilon$, with $s\ind(\ell,Z,A)$ and $\E[\varepsilon\mid A,X]=0$, so $\tau=\tau_0\E[s]$. RevIN fits $f(A,Z)$
+and predicts $m+sf$. Let $\kappa=\E[s]\E[1/s]\ge1$ if squared error is computed on the normalised target $(Y-m)/s$, and
+$\kappa=\E[s]^2/\E[s^2]\le1$ if it is computed after de-normalising, as in the public code of RevIN and PatchTST.
 (a) If $\beta=0$ the plug-in effect is unbiased, however strongly level drives treatment.
-(b) In general the plug-in bias is $c\beta\Delta\,\E[s]\,\E[1/s]$, and $\E[s]\E[1/s]\ge1$.
-(c) AIPW with this outcome model and the propensity $e(Z)$ has bias $c\beta\Delta$.
+(b) In general the plug-in bias is $\kappa c\beta\Delta$.
+(c) AIPW with this outcome model and the propensity $e(Z)$ has bias $c\beta\Delta$ under either loss.
+(d) If the effect is additive rather than proportional to scale, $Y=m+sg(Z)+\tau A+\varepsilon$, the plug-in effect converges to $\kappa\tau$, even when treatment is randomised.
 \end{proposition}
 \begin{proof}
-The regression function is $f_a(z)=g(z)+\tau_0a+c\beta\,\E[1/s]\,\E[\ell\mid a,z]$. Multiplying the contrast by $s$ and averaging gives (b),
-and (a) follows; the inequality is Jensen's. For (c), the outcome model is $\mu_a=m+sf_a(Z)$, and the residual given $(a,z)$ has mean
-$c\beta\,\E[\ell\mid a,z](1-\E[s]\E[1/s])$. Adding its contrast to (b) leaves $c\beta\Delta$.
+Squared error on the normalised target gives $f_a(z)=\E[(Y-m)/s\mid a,z]=g(z)+\tau_0a+c\beta\,\E[1/s]\,\E[\ell\mid a,z]$. After de-normalising, the loss
+is the same one weighted by $s^2$, so $\E[1/s]$ becomes $\E[s]/\E[s^2]$. Multiplying the contrast by $s$ and averaging gives (b), and (a) follows. For (c), the
+outcome model is $\mu_a=m+sf_a(Z)$ and the residual given $(a,z)$ has mean $c\beta\,\E[\ell\mid a,z](1-\kappa)$; adding its contrast to (b) leaves $c\beta\Delta$.
+For (d), replace $c\beta\ell$ by $\tau A$ in the same steps. The bounds on $\kappa$ are Jensen's inequality.
 \end{proof}
-Part (c) was derived after pilot results disagreed with (b) for the AIPW estimator. We then checked it in a simulation that uses
-no neural networks.
+Independence of $s$ and level matters for (b) and (c). Part (c), and the second loss, were derived after pilot results and a review of our first formula; both
+were then checked in simulations that use no neural networks.
 
 \begin{corollary}[Double robustness]
 AIPW is consistent if one nuisance model is correct given a sufficient adjustment set. If both see only $Z$, neither is, and
@@ -89,13 +96,19 @@ the estimator converges to a biased value in Propositions~\ref{p:add} and~\ref{p
 \end{corollary}
 
 \begin{proposition}[Leakage bound]\label{p:bound}
-Let $R^2=1-\E[\mathrm{Var}(\ell\mid Z)]$ be the share of level variance explained by the normalised window. Then
-\[|\Delta|\le\sqrt{1-R^2}\;\sqrt{\E\!\left[\frac{1}{e(Z)\{1-e(Z)\}}\right]}.\]
+Let $R^2=1-\E[\mathrm{Var}(\ell\mid Z)]$ be the share of level variance explained by the normalised window, and $\pi(X)=P(A=1\mid X)$. Then
+\[|\Delta|\le\sqrt{1-R^2}\;\sqrt{\E\!\left[\frac{\mathrm{Var}(\pi(X)\mid Z)}{e(Z)^2\{1-e(Z)\}^2}\right]}
+\le\sqrt{1-R^2}\;\sqrt{\E\!\left[\frac{1}{e(Z)\{1-e(Z)\}}\right]}.\]
 \end{proposition}
 \begin{proof}
-For binary $A$, $\E[\ell\mid1,z]-\E[\ell\mid0,z]=\mathrm{Cov}(\ell,A\mid z)/[e(z)\{1-e(z)\}]$. By Cauchy--Schwarz the covariance is at most
-$\sqrt{\mathrm{Var}(\ell\mid z)\,e(z)\{1-e(z)\}}$ in absolute value. Average over $Z$ and apply Cauchy--Schwarz again.
+For binary $A$, $\E[\ell\mid1,z]-\E[\ell\mid0,z]=\mathrm{Cov}(\ell,A\mid z)/[e(z)\{1-e(z)\}]$, and $\mathrm{Cov}(\ell,A\mid z)=\mathrm{Cov}(\ell,\pi(X)\mid z)$ because $\ell$ is a function of $X$.
+Apply Cauchy--Schwarz given $z$ and again over $Z$. The second step uses $\mathrm{Var}(\pi(X)\mid z)\le e(z)\{1-e(z)\}$.
 \end{proof}
+The bound shows what limits the bias: how well the window still reveals level, and how much the policy uses what is hidden. It is not a safe plug-in quantity, because a
+poorly fitted propensity can make either factor in $e(Z)$ too small. In practice $\Delta$ can be estimated directly.
+
+\paragraph{Placebo check.} The level is recorded before treatment, so the true effect of treatment on it is zero. Running the same estimator with the \emph{level} as the
+outcome estimates $\Delta$, and anything other than zero is confounding that the representation hides. This needs no outcome data. The same check applies to $\log s$.
 
 \begin{proposition}[Plans of $K$ decisions]\label{p:plan}
 Before decision $k$ a block with normalised part $Z_k$ and level $L_k$ is observed, and $L_{k+1}=L_k+\delta A_k$, so treatment changes the level that
@@ -112,9 +125,6 @@ expression over the law of $\bar Z$. The difference between plans is $K(\tau+\be
 conditional density of $L_1$ by an increasing function of $L_1$, which raises its mean; one more untreated decision lowers it.
 \end{proof}
 The doubly robust version has the same limit when both nuisance models are correct given this reduced history. At $K=1$ the result is Proposition~\ref{p:add}.
-$R^2$ can be estimated from histories alone, so the bound can be checked before outcomes are used. An estimate from a fitted model is a
-lower estimate of the true $R^2$ up to sampling error, which makes the bound conservative. The bound covers the additive level effect of
-Propositions~\ref{p:add} and~\ref{p:revin}.
 
 \paragraph{Repairs.} (a) Give the model $(m,\log s)$ beside $Z$. The map $X\mapsto(Z,m,s)$ is invertible, so ignorability is restored.
 (b) Keep the normalised outcome model and give the statistics to the propensity model only. AIPW is then consistent if that
@@ -122,16 +132,17 @@ propensity is correct and overlap holds. This suits a frozen forecaster.
 
 \paragraph{Relation to fixed effects.} Panel methods subtract unit means on purpose, to remove \emph{unobserved} unit effects. That requires,
 among other things, that past outcomes do not affect current treatment \citep{imaikim}. We study the opposite case, in which the
-decision reacts to the observed level. RevIN resembles demeaning, which is why it succeeds when the outcome moves one-for-one with level.
+decision reacts to the observed level. RevIN resembles demeaning, which is why it can succeed when the outcome moves one-for-one with level.
 
 \section{Experiments}
 We compare global scaling (training-set mean and variance), window $z$-scoring, RevIN, and $z$-scoring with statistics. Networks trained from
-scratch have the same architecture and parameter count in every arm. Cells show means over seeds with 95\% $t$-intervals. Effects use two-fold cross-fitting except on tumour growth.
+scratch have the same architecture and parameter count in every arm. Cells show means over seeds with 95\% $t$-intervals. Effects use two-fold cross-fitting, except on tumour growth (separate test patients) and in the job-training study (five folds, bootstrap intervals).
 
 \paragraph{Controlled simulator.} Treatment follows a logistic policy with coefficient $\gamma$ on level. Table~\ref{t:controlled} and
 Figure~\ref{f:controlled} compare Propositions~\ref{p:add} and~\ref{p:revin} with trained networks.
-Setting $\gamma=0$ or $\beta=0$ removes the bias. Repair (b) is only partial at $\gamma=1.5$ with 4{,}000 units.
-\begin{table}[t]\centering\small
+Setting $\gamma=0$ or $\beta=0$ removes the bias. Repair (b) is weaker with 4{,}000 units: at $\gamma=1.5$ it leaves 13--17\% of the predicted bias, and with the Transformer a smaller
+bias whose interval excludes zero remains at $\gamma=0.5$ and $1$.
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Controlled simulator: predicted / measured bias. The true effect is 1 for $z$-scoring and about 5.7 for RevIN. Five seeds.}\label{t:controlled}
 \input{tables/controlled.tex}\end{table}
 \begin{figure}[t]\centering\includegraphics[width=.95\linewidth]{../results/fig_controlled.png}
@@ -140,19 +151,35 @@ Setting $\gamma=0$ or $\beta=0$ removes the bias. Repair (b) is only partial at 
 \paragraph{Tumour growth.} The standard benchmark \citep{geng,crn,ct} assigns treatment by tumour diameter. We use one decision per patient
 and next-day volume under four actions. Table~\ref{t:tumour} reports effect error for four networks: two of ours, a CRN-style model that we
 re-implemented with adversarial balancing, and the Causal Transformer built from the authors' network code with our training loop.
-Without confounding, RevIN is among the best options; with strong confounding it has the highest mean error, although its intervals are wide. Balancing does not prevent this.
-\citet{turner} report a related pattern on this simulator with other models: predicting in RevIN scale rather than global scale raises error from 2.7\% to 8.3\% when
-test plans are random, but lowers it from 4.9\% to 3.6\% under the usual test plans. They do not study confounding, so this is only suggestive.
+With strong confounding, $z$-scoring roughly doubles the error of global scaling, and balancing does not prevent this.
 Global scaling is at least as accurate as our repair.
+
+High error alone does not show that confounding is the cause, so we add a control: the same histories, but with the final training decision made at random
+(Table~\ref{t:control}). For $z$-scoring the bias of the average effect of both treatments, whose true value is $-0.18$, falls from 0.31 to 0.00, so there the policy is responsible. RevIN is different.
+Its error stays high under randomisation when the loss is computed on the normalised target, so we do not attribute it to confounding; Proposition~\ref{p:revin}(d) names one mechanism that
+needs none. Always predicting no effect has an error of 0.27, lower than $z$-scoring and than RevIN with that loss.
+\citet{turner} report a related pattern on this simulator with other models: predicting in RevIN scale rather than global scale raises error from 2.7\% to 8.3\% when
+test plans are random, but lowers it from 4.9\% to 3.6\% under the usual test plans.
 \begin{table}[t]\centering\small
-\caption{Tumour growth, $\gamma=8$: root mean squared error of treatment effects, \% of maximum volume. Five seeds.}\label{t:tumour}
+\caption{Tumour growth, $\gamma=8$: root mean squared error of treatment effects, \% of maximum volume. Five seeds. A dash means not run.}\label{t:tumour}
 \input{tables/tumour.tex}\end{table}
+\begin{table}[t]\centering\small
+\caption{Tumour growth, $\gamma=8$, GRU: final training decision set by the policy or at random; \% of maximum volume. The control was added after an internal review of the first results. Five seeds.}\label{t:control}
+\input{tables/tumour_control.tex}\end{table}
+
+\paragraph{Plans of several decisions.} We simulate eight blocks of data per unit, a policy that reacts to the current level, and treatment that lowers the next level by 0.3.
+Table~\ref{t:sequence} compares always with never treating over $K$ decisions, using sequential regression and its doubly robust version with GRUs. The bias grows from 0.83 for one
+decision to 2.4 for four, as Proposition~\ref{p:plan} predicts. Here the true effect grows faster, so the bias falls relative to the effect, from 119\% to 87\%.
+Doubly robust estimation does not help, while adding the statistics of each block removes the bias. With $\gamma=0$ there is none.
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Plans of $K$ decisions, $\gamma=1$: bias of the effect of always against never treating. Five seeds of 8{,}000 units.}\label{t:sequence}
+\input{tables/sequence.tex}\end{table}
 
 \paragraph{Shop sales.} Online Retail II \citep{retail} gives 34{,}271 windows of 32 weeks for 2{,}897 products. Histories and next-week
 outcomes are real; treatment assignment and an added effect of 0.2 are simulated. We train a GRU and, separately, small heads on
-frozen Chronos-Bolt embeddings, which change by less than $10^{-5}$ when a window is shifted and rescaled. Using $z$-scored input or the
-embeddings alone leaves a bias of about twice the true effect (Table~\ref{t:retail}). RevIN is nearly harmless, because level has a
-correlation of only $-0.06$ with the RevIN-normalised outcome.
+frozen embeddings from Chronos-Bolt (the \texttt{tiny} checkpoint), which change by less than $10^{-5}$ when a window is shifted and rescaled. Using $z$-scored input or the
+embeddings alone leaves a bias of about twice the true effect (Table~\ref{t:retail}). RevIN does much better, because level has a
+correlation of only $-0.06$ with the RevIN-normalised outcome, but it still understates the effect by 16--19\%.
 \begin{table}[t]\centering\small
 \caption{Shop sales, $\gamma=1$: bias for a true effect of 0.2. Plug-in unless marked. Five seeds; 8{,}000 windows for GRU, 20{,}000 for Chronos-Bolt.}\label{t:retail}
 \input{tables/retail.tex}\end{table}
@@ -160,16 +187,24 @@ correlation of only $-0.06$ with the RevIN-normalised outcome.
 \paragraph{Marketing trial.} X5 RetailHero contains 200{,}039 customers, 16 weeks of spending before a message, and a real
 purchase outcome. The trial effect is 3.3 percentage points (standard error 0.22). We induce confounding by RCT rejection sampling
 \citep{keith}, which removes customers so that treatment depends on level but preserves the covariate distribution and the effect.
-The estimated effect is inflated by 1.4 points with a trained GRU and by 3.2 points, nearly the size of the trial effect
-itself, with frozen embeddings (Table~\ref{t:x5}); the bias grows with $\gamma$ and is
+Doubly robust estimates are inflated by 1.3 points with a trained GRU and by 2.6 points with frozen embeddings, and regression alone by 1.4 and 3.2 points
+(Table~\ref{t:x5}). The bias grows with $\gamma$ and is
 absent at $\gamma=0$. The outcome is not a future value of the series, so RevIN does not apply.
 \begin{table}[t]\centering\small
 \caption{X5 trial, $\gamma=1$: bias in percentage points for a trial effect of 3.3. Plug-in unless marked. Five seeds of 40{,}000 customers for GRU, ten of 80{,}000 for Chronos-Bolt.}\label{t:x5}
 \input{tables/x5.tex}\end{table}
 
-\paragraph{Leakage.} The held-out $R^2$ of level given the normalised window is 0.00 in the controlled simulator, 0.56 for
-tumour growth, 0.63 for shop sales and 0.91 for X5, where weeks without spending reveal low spenders. Relative to the unadjusted bias, $z$-scoring leaves
-about 40\% in shop sales and 18\% in X5 (Chronos-Bolt), an ordering in line with Proposition~\ref{p:bound}.
+\paragraph{Placebo check.} We run a cross-fitted AIPW estimator with boosted trees twice: once with the level as the outcome, which estimates $\Delta$, and once with the real outcome. Multiplying the first
+by the estimated slope of the outcome in level gives a predicted bias (Table~\ref{t:placebo}). Over 30 runs with $z$-scored input the prediction is within 0.07 of the actual bias, on
+simulated and on real sales histories. The placebo step uses no outcomes; the slope does, and it assumes that level acts additively. A model that receives the level passes the check
+by construction, so the check is informative only for a representation that does not contain it.
+\begin{table}[t]\centering\small
+\caption{Bias predicted from the placebo check against actual bias, AIPW with boosted trees. Five seeds.}\label{t:placebo}
+\input{tables/placebo.tex}\end{table}
+
+\paragraph{Leakage.} The held-out $R^2$ of level given the normalised window is zero (estimate $-0.006$) in the controlled simulator, 0.56 for
+tumour growth, 0.63 for shop sales and 0.91 for X5, where weeks without spending reveal low spenders. With a trained GRU, $z$-scoring leaves
+about 41\% of the unadjusted bias in shop sales and 8\% in X5, an ordering in line with Proposition~\ref{p:bound}.
 Within X5, level is less recoverable from the embeddings (0.86, or 0.83 after our compression to 16 components) than from the
 normalised window itself (0.91), which is consistent with the larger bias of the frozen model. The compression therefore accounts for some of that bias.
 
@@ -203,13 +238,12 @@ The X5 organisers do not document how customers were assigned. The data are cons
 (joint test $p=0.53$), a classifier cannot predict treatment from them (AUC 0.501, $p=0.45$), and \citet{rafla} report the same conclusion from their own test. The data have also
 been used as trial data by \citet{connolly}. Assignment based on unrecorded variables cannot be excluded. We found no licence for these data and do not redistribute them.
 Intervals on real data cover assignment, sampling and fold splits for a fixed dataset, not a new population. When the two statistics were
-placed beside 768 embedding features, the model largely ignored them; we compressed the embeddings to 16 components, chosen by held-out loss on a separate
-seed. The CRN-style and Causal Transformer results use our training loop and no new hyperparameter search. We consider one decision per
-unit, not treatment sequences.
+placed beside 768 embedding features (shop sales; 512 for X5), the model largely ignored them; we compressed the embeddings to 16 principal components, chosen by held-out loss on a separate
+seed. Propensities are clipped at 0.02. The CRN-style and Causal Transformer results use our training loop and no new hyperparameter search. Plans of several decisions are studied only in simulation.
 
 \section{Conclusion}
 Before using window normalisation to estimate effects, ask whether decisions depended on level or scale. If they did, keep the window
-statistics in the model, or scale globally. RevIN is safe when the outcome moves one-for-one with level, and unsafe otherwise.
+statistics in the model, or scale globally. RevIN is safe only if the outcome moves one-for-one with level \emph{and} the effect is proportional to scale.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

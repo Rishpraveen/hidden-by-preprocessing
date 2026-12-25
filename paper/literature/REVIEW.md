@@ -9,7 +9,7 @@ Searched 2026-12-25. **Question:** has anyone shown that per-window normalisatio
 |---|---|---|---|---|
 | A | Schulte 2025 | pretrained representations for confounding adjustment (ICML) | open | [2506.14329](https://arxiv.org/abs/2506.14329) |
 | A | Melnychuk 2024 | representation-induced confounding bias (ICLR) | open | [2311.11321](https://arxiv.org/abs/2311.11321) |
-| A | Turner 2026 | lessons from tumour growth simulation (NeurIPS workshop) | open | [2611.39029](https://arxiv.org/abs/2611.39029) |
+| A | Zmysłowski 2026 | lessons from tumour growth simulation (NeurIPS workshop) | open | [2611.39029](https://arxiv.org/abs/2611.39029) |
 | A | Bai 2026 | forecasting associations, not interventions | open | [2610.31869](https://arxiv.org/abs/2610.31869) |
 | B | Phan 2026 | raw-routed adapters; normalisation strips regime cues | open | [2609.39445](https://arxiv.org/abs/2609.39445) |
 | B | Ennadir 2026 | be wary of your time series preprocessing | open | [2602.17568](https://arxiv.org/abs/2602.17568) |
@@ -31,7 +31,7 @@ A = changes our claims, B = supporting, C = context.
 ## 2. What the grade A papers mean for us
 - **Schulte et al.** define when a pretrained representation is valid for adjustment ("P-validity") and assume it holds. Our Proposition 1 is that condition applied to `Z = N(X)`, so it is **not new**. Ours is a common, concrete case where the assumption fails, with the size of the bias. They study images and text, not time series or normalisation.
 - **Melnychuk et al.** bound the bias from low-dimensional *learned* representations. Ours is fixed preprocessing, with a closed form.
-- **Turner et al.** use the same tumour simulator. In their Table 3 (masked additive models), moving the output from global scale to RevIN scale raises error from 2.75% to 8.32% under random plans, but *lowers* it from 4.85% to 3.61% under the usual sliding plans. They do not discuss confounding, and other explanations are possible. It supports our point that standard evaluation can hide the problem.
+- **Zmysłowski et al.** use the same tumour simulator. In their Table 3 (masked additive models), moving the output from global scale to RevIN scale raises error from 2.75% to 8.32% under random plans, but *lowers* it from 4.85% to 3.61% under the usual sliding plans. They do not discuss confounding, and other explanations are possible. It supports our point that standard evaluation can hide the problem.
 - **Bai** derives a closed-form confounding gap for foundation models queried with a future covariate path. There the confounder is not used; here normalisation removes it.
 
 ## 3. What remains ours

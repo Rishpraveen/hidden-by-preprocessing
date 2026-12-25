@@ -59,7 +59,7 @@ def embed(X):
     np.save("data/retail_chronos.npy", torch.cat(E).numpy())
 
 
-def head(F, target, a, n_out, seed, epochs=60):
+def head(F, target, a, n_out, seed, epochs=60, weight=None):
     """MLP on fixed features. a=None fits a propensity model."""
     torch.manual_seed(seed)
     mu, sd = F.mean(0), F.std(0) + 1e-6
@@ -71,7 +71,8 @@ def head(F, target, a, n_out, seed, epochs=60):
         loss = lambda _, b: bce(net(x[b])[:, 0], t[b])
     else:
         a = torch.tensor(a)
-        loss = lambda _, b: ((net(x[b]).gather(1, a[b, None])[:, 0] - t[b]) ** 2).mean()
+        w = torch.ones(len(t)) if weight is None else torch.tensor(weight / weight.mean(), dtype=torch.float32)
+        loss = lambda _, b: (w[b] * (net(x[b]).gather(1, a[b, None])[:, 0] - t[b]) ** 2).mean()
     _train(net, (x,), loss, seed, epochs, lr=1e-3)
 
     def predict(q):
@@ -105,7 +106,7 @@ def one(cfg):
     folds = [np.flatnonzero(half[P] == k) for k in (0, 1)]
     st = np.stack([m, np.log(s)], 1)
     E = np.load("data/retail_chronos.npy", mmap_mode="r")[keep] if encoder == "chronos" else None
-    arms = ("global", "instance", "revin", "instance+stats") if encoder == "gru" else ("instance", "revin", "instance+stats")
+    arms = ("global", "instance", "revin", "revin-denorm", "instance+stats") if encoder == "gru" else ("instance", "revin", "revin-denorm", "instance+stats")
     mu, e = {k: np.zeros((n, 2)) for k in arms}, {k: np.zeros(n) for k in arms}
     for te, tr in (folds, folds[::-1]):
         pc = compress(E, tr) if E is not None else None
@@ -115,10 +116,10 @@ def one(cfg):
                 e[k][te] = fit_propensity(k, "gru", d, tr, seed)(d.x[te])
             else:
                 F = np.concatenate([pc, st], 1) if k == "instance+stats" else pc
-                t = (y - m) / s if k == "revin" else y
+                t = (y - m) / s if k.startswith("revin") else y
                 c, r = t[tr].mean(), t[tr].std()
-                p = head(F[tr], (t[tr] - c) / r, a[tr], 2, seed)(F[te]) * r + c
-                mu[k][te] = m[te, None] + s[te, None] * p if k == "revin" else p
+                p = head(F[tr], (t[tr] - c) / r, a[tr], 2, seed, weight=s[tr] ** 2 if k == "revin-denorm" else None)(F[te]) * r + c
+                mu[k][te] = m[te, None] + s[te, None] * p if k.startswith("revin") else p
                 e[k][te] = sigmoid(head(F[tr], a[tr].astype(float), None, 1, seed)(F[te])[:, 0])
     rows = []
     def add(arm, est, psi):
@@ -127,7 +128,7 @@ def one(cfg):
     for k in arms:
         add(k, "plug-in", mu[k][:, 1] - mu[k][:, 0])
         add(k, "aipw", aipw(y, a, mu[k], e[k]))
-    for k in ("instance", "revin"):
+    for k in ("instance", "revin", "revin-denorm"):
         add(k + " + stats propensity", "aipw", aipw(y, a, mu[k], e["instance+stats"]))
     add("true propensity (check)", "aipw", aipw(y, a, mu["instance+stats"], e_true))
     return rows

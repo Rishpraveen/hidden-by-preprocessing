@@ -74,7 +74,7 @@ STAGES = {"I": (1.72, 4.70, 0.3, 5.0, 1432), "II": (1.96, 1.63, 0.3, 13.0, 128),
 ACTIONS = np.array([[0, 0], [1, 0], [0, 1], [1, 1]])   # (chemo, radio)
 
 
-def tumour(n, gamma, window=15, horizon=40, seed=0):
+def tumour(n, gamma, window=15, horizon=40, seed=0, randomise_last=False):
     """One decision point per patient. Returns history (volume, chemo dose, radio dose) and
     next-day volume under all four actions."""
     from scipy.stats import truncnorm
@@ -127,5 +127,8 @@ def tumour(n, gamma, window=15, horizon=40, seed=0):
     vol = V[ok[:, None], idx]
     # Doses are listed one day behind volume, so today's (post-decision) dose is never shown.
     x = np.stack([vol, C[ok[:, None], idx - 1] / 5, R[ok[:, None], idx - 1] / 2], -1)
-    a = act[ok, t].astype(int)
-    return Data(x, a, V[ok, t + 1], dcf[ok, t])
+    a, y = act[ok, t].astype(int), V[ok, t + 1]
+    if randomise_last:                                   # same histories, final decision by coin flip: no confounding left
+        a = rng.integers(0, 4, n)
+        y = np.clip(dcf[ok, t, a] + 0.01 * V[ok, t] * rng.normal(size=n), 0, volume(D_MAX))
+    return Data(x, a, y, dcf[ok, t])

@@ -3,7 +3,8 @@ import numpy as np
 import torch
 from torch import nn
 
-ARMS = ("global", "instance", "revin", "instance+stats")
+# "revin" computes the loss on the normalised target; "revin-denorm" after de-normalising, as the RevIN and PatchTST code does.
+ARMS = ("global", "instance", "revin", "revin-denorm", "instance+stats")
 
 
 def window_stats(x):
@@ -132,26 +133,31 @@ def fit_outcome(arm, backbone, d, idx, n_actions, seed, epochs=30):
     enc = Encoder(arm, x)
     xi, ci = enc(x)
     ym, ys = y.mean(), y.std()
-    if arm == "revin":
+    revin, weight = arm.startswith("revin"), torch.ones(len(y))
+    if revin:
         m, s = window_stats(x)
         r = (y - m) / s
+        if arm == "revin-denorm":
+            weight = torch.tensor(s ** 2 / (s ** 2).mean(), dtype=torch.float32)
         rs = r.std()
         target = torch.tensor(r / rs, dtype=torch.float32)
     else:
         target = torch.tensor((y - ym) / ys, dtype=torch.float32)
     if backbone == "crn":
+        if arm == "revin-denorm":
+            raise NotImplementedError("the CRN-style loss is unweighted")
         net = CRNStyle(x.shape[2], n_actions)
         loss = lambda _, b: net.outcome_loss(xi[b], ci[b], a[b], target[b])
     else:
         net = Net(backbone, x.shape[2], x.shape[1], n_actions)
         rows = lambda b: net(xi[b], ci[b]).gather(1, a[b, None])[:, 0]
-        loss = lambda _, b: ((rows(b) - target[b]) ** 2).mean()
+        loss = lambda _, b: (weight[b] * (rows(b) - target[b]) ** 2).mean()
     _train(net, (xi,), loss, seed, epochs)
 
     def predict(xn):
         with torch.no_grad():
             p = net(*enc(xn)).double().numpy()
-        if arm == "revin":
+        if revin:
             m, s = window_stats(xn)
             return m[:, None] + s[:, None] * p * rs
         return p * ys + ym
@@ -161,7 +167,7 @@ def fit_outcome(arm, backbone, d, idx, n_actions, seed, epochs=30):
 def fit_propensity(arm, backbone, d, idx, seed, epochs=20):
     torch.manual_seed(seed + 1)
     x, a = d.x[idx], torch.tensor(d.a[idx], dtype=torch.float32)
-    enc = Encoder("instance" if arm == "revin" else arm, x)
+    enc = Encoder("instance" if arm.startswith("revin") else arm, x)
     xi, ci = enc(x)
     net = Net("gru" if backbone == "crn" else backbone, x.shape[2], x.shape[1], 1)
     bce = nn.BCEWithLogitsLoss()

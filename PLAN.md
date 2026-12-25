@@ -17,6 +17,15 @@
 - E4: semi-synthetic shop sales with a frozen foundation model (done); X5 marketing trial with induced confounding (done).
 - E5: CRN-style baseline (done), official Causal Transformer network (done); G-Transformer (later).
 
+- E6: plans of several decisions (done). E7: placebo check that predicts the bias (done). E8: tumour control with a random final decision (done).
+- E9: audit of 56 public projects, explore/practice_audit (done; a person must check the six local cases).
+
+## Corrections made on 2026-12-25
+- The RevIN formula assumed a loss on the normalised target; the usual loss after de-normalising has factor E[s]^2/E[s^2] <= 1.
+- RevIN is not safe just because the outcome moves with level: the effect must also scale with volatility.
+- RevIN's tumour error is not shown to come from confounding; the claim was removed.
+- The estimated leakage bound is not conservative.
+
 ## What would sink it
 - E1 bias does not follow the formula.
 - E2 shows no practical harm: then the paper is about when RevIN is safe.

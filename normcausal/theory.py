@@ -4,7 +4,8 @@ With N(X) = z and level independent of z, adjusting for z leaves
     Delta = E_z[ E[level | A=1, z] - E[level | A=0, z] ].
 Exogenous outcome:  bias = beta * Delta
 RevIN, next value:  bias = c * beta * E[s] * E[1/s] * Delta   (squared loss on (y-m)/s)
-E[s]E[1/s] >= 1 by Jensen, so varying volatility amplifies the plug-in RevIN bias.
+E[s]E[1/s] >= 1 by Jensen, so varying volatility amplifies the plug-in RevIN bias under that loss.
+With the loss computed after de-normalising (RevIN and PatchTST code) the factor is E[s]^2/E[s^2] <= 1.
 AIPW whose propensity also sees only z: the residual correction cancels that factor,
 leaving c * beta * Delta. (Derived after seeing pilot results, unlike the two lines above;
 checked without neural networks in tests/test_core.py.)
@@ -25,8 +26,9 @@ def delta(gamma, seed=123, n=20000):
     return float((e1 - e0).mean())
 
 
-def predicted_bias(gamma, beta, outcome, estimator="plug-in"):
+def predicted_bias(gamma, beta, outcome, estimator="plug-in", loss="normalised"):
     b = beta * delta(gamma)
     if outcome == "exogenous":
         return b
-    return NEXT_LEVEL_COEF * b * (np.exp(SCALE_LOGSD ** 2) if estimator == "plug-in" else 1.0)
+    sign = 1 if loss == "normalised" else -1             # E[s]E[1/s] or, for a loss after de-normalising, E[s]^2/E[s^2]
+    return NEXT_LEVEL_COEF * b * (np.exp(sign * SCALE_LOGSD ** 2) if estimator == "plug-in" else 1.0)

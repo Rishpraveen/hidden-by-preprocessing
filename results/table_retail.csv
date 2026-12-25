@@ -8,6 +8,9 @@ chronos,20000,0.0,no adjustment,difference in means,0.155,0.037,5
 chronos,20000,0.0,revin,aipw,-0.008,0.034,5
 chronos,20000,0.0,revin,plug-in,0.013,0.041,5
 chronos,20000,0.0,revin + stats propensity,aipw,-0.012,0.036,5
+chronos,20000,0.0,revin-denorm,aipw,-0.006,0.036,5
+chronos,20000,0.0,revin-denorm,plug-in,-0.014,0.025,5
+chronos,20000,0.0,revin-denorm + stats propensity,aipw,-0.01,0.037,5
 chronos,20000,0.0,true propensity (check),aipw,-0.014,0.034,5
 chronos,20000,0.5,instance,aipw,0.225,0.018,5
 chronos,20000,0.5,instance,plug-in,0.222,0.025,5
@@ -18,6 +21,9 @@ chronos,20000,0.5,no adjustment,difference in means,0.685,0.021,5
 chronos,20000,0.5,revin,aipw,-0.018,0.014,5
 chronos,20000,0.5,revin,plug-in,-0.006,0.024,5
 chronos,20000,0.5,revin + stats propensity,aipw,-0.008,0.014,5
+chronos,20000,0.5,revin-denorm,aipw,-0.018,0.017,5
+chronos,20000,0.5,revin-denorm,plug-in,-0.024,0.01,5
+chronos,20000,0.5,revin-denorm + stats propensity,aipw,-0.007,0.017,5
 chronos,20000,0.5,true propensity (check),aipw,-0.009,0.016,5
 chronos,20000,1.0,instance,aipw,0.422,0.023,5
 chronos,20000,1.0,instance,plug-in,0.418,0.024,5
@@ -28,6 +34,9 @@ chronos,20000,1.0,no adjustment,difference in means,1.062,0.015,5
 chronos,20000,1.0,revin,aipw,-0.034,0.014,5
 chronos,20000,1.0,revin,plug-in,-0.032,0.021,5
 chronos,20000,1.0,revin + stats propensity,aipw,-0.011,0.01,5
+chronos,20000,1.0,revin-denorm,aipw,-0.035,0.016,5
+chronos,20000,1.0,revin-denorm,plug-in,-0.038,0.011,5
+chronos,20000,1.0,revin-denorm + stats propensity,aipw,-0.011,0.012,5
 chronos,20000,1.0,true propensity (check),aipw,-0.016,0.019,5
 gru,8000,0.0,global,aipw,-0.006,0.027,5
 gru,8000,0.0,global,plug-in,-0.009,0.031,5
@@ -40,6 +49,9 @@ gru,8000,0.0,no adjustment,difference in means,0.185,0.027,5
 gru,8000,0.0,revin,aipw,0.001,0.027,5
 gru,8000,0.0,revin,plug-in,0.017,0.009,5
 gru,8000,0.0,revin + stats propensity,aipw,0.001,0.026,5
+gru,8000,0.0,revin-denorm,aipw,0.003,0.027,5
+gru,8000,0.0,revin-denorm,plug-in,-0.019,0.037,5
+gru,8000,0.0,revin-denorm + stats propensity,aipw,0.003,0.028,5
 gru,8000,0.0,true propensity (check),aipw,0.002,0.028,5
 gru,8000,0.5,global,aipw,0.002,0.043,5
 gru,8000,0.5,global,plug-in,-0.007,0.057,5
@@ -52,6 +64,9 @@ gru,8000,0.5,no adjustment,difference in means,0.679,0.045,5
 gru,8000,0.5,revin,aipw,-0.023,0.042,5
 gru,8000,0.5,revin,plug-in,-0.01,0.041,5
 gru,8000,0.5,revin + stats propensity,aipw,-0.004,0.044,5
+gru,8000,0.5,revin-denorm,aipw,-0.023,0.046,5
+gru,8000,0.5,revin-denorm,plug-in,-0.017,0.052,5
+gru,8000,0.5,revin-denorm + stats propensity,aipw,-0.001,0.046,5
 gru,8000,0.5,true propensity (check),aipw,-0.004,0.042,5
 gru,8000,1.0,global,aipw,0.002,0.052,5
 gru,8000,1.0,global,plug-in,0.001,0.049,5
@@ -64,4 +79,7 @@ gru,8000,1.0,no adjustment,difference in means,1.047,0.03,5
 gru,8000,1.0,revin,aipw,-0.039,0.048,5
 gru,8000,1.0,revin,plug-in,-0.036,0.025,5
 gru,8000,1.0,revin + stats propensity,aipw,-0.001,0.054,5
+gru,8000,1.0,revin-denorm,aipw,-0.04,0.055,5
+gru,8000,1.0,revin-denorm,plug-in,-0.037,0.08,5
+gru,8000,1.0,revin-denorm + stats propensity,aipw,-0.0,0.051,5
 gru,8000,1.0,true propensity (check),aipw,-0.005,0.055,5

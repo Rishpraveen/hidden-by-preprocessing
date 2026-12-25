@@ -139,3 +139,23 @@ def test_sequence_theory_matches_single_decision_and_simulation():
         v = 1 / like.sum(1)                               # 1 / P(plan | normalised blocks)
         est.append((v * y[idx]).sum() / v.sum())
     assert abs((est[0] - est[1] - truth) - q.predicted(K, g)) < 0.03
+
+
+def test_revin_loss_scale_and_nonproportional_effect():
+    """RevIN limits without neural networks: the loss scale sets the bias factor, and an additive effect is misread even in a trial."""
+    from normcausal.theory import delta, predicted_bias
+    rng = np.random.default_rng(3)
+    n = 1000000
+    z, l, s = rng.normal(size=n), rng.normal(size=n), 5 * np.exp(0.5 * rng.normal(size=n))
+    bins = np.digitize(z, np.quantile(z, np.linspace(0, 1, 51)[1:-1]))
+    def contrast(v, a, w):
+        f = lambda k: np.bincount(bins, (a == k) * w * v, 50) / np.bincount(bins, (a == k) * w, 50)
+        return ((f(1) - f(0)) * np.bincount(bins) / n).sum() * s.mean()
+    a = rng.random(n) < 1 / (1 + np.exp(-l - 0.5 * z))
+    r = 0.5 * z + a + 5 * l / s
+    for w, loss in ((np.ones(n), "normalised"), (s ** 2, "denorm")):
+        assert abs(contrast(r, a, w) - s.mean() - predicted_bias(1.0, 1.0, "next", "plug-in", loss)) < 0.12
+    a = rng.random(n) < 0.5
+    r = 0.5 * z + a / s                                    # additive effect of exactly 1, randomised
+    assert abs(contrast(r, a, np.ones(n)) - np.exp(0.25)) < 0.02
+    assert abs(contrast(r, a, s ** 2) - np.exp(-0.25)) < 0.02

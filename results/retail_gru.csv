@@ -6,10 +6,13 @@ gru,0.0,0,8000,instance,plug-in,0.009436519311574937
 gru,0.0,0,8000,instance,aipw,0.009341531770299338
 gru,0.0,0,8000,revin,plug-in,0.01583272358404858
 gru,0.0,0,8000,revin,aipw,0.030079231712800858
+gru,0.0,0,8000,revin-denorm,plug-in,0.02592708961794818
+gru,0.0,0,8000,revin-denorm,aipw,0.032808014628181864
 gru,0.0,0,8000,instance+stats,plug-in,0.0398344863932831
 gru,0.0,0,8000,instance+stats,aipw,0.03818647348673471
 gru,0.0,0,8000,instance + stats propensity,aipw,0.018978740238028008
 gru,0.0,0,8000,revin + stats propensity,aipw,0.029077236148986357
+gru,0.0,0,8000,revin-denorm + stats propensity,aipw,0.03553382716453718
 gru,0.0,0,8000,true propensity (check),aipw,0.03597040030219337
 gru,0.5,0,8000,no adjustment,difference in means,0.708636038349465
 gru,0.5,0,8000,global,plug-in,0.023743872045225184
@@ -18,10 +21,13 @@ gru,0.5,0,8000,instance,plug-in,0.2625588122164282
 gru,0.5,0,8000,instance,aipw,0.2572706763383769
 gru,0.5,0,8000,revin,plug-in,0.003005887290965098
 gru,0.5,0,8000,revin,aipw,0.01704552871743889
+gru,0.5,0,8000,revin-denorm,plug-in,0.03477984496595776
+gru,0.5,0,8000,revin-denorm,aipw,0.019029037409036248
 gru,0.5,0,8000,instance+stats,plug-in,0.03170409333869115
 gru,0.5,0,8000,instance+stats,aipw,0.03719548710694595
 gru,0.5,0,8000,instance + stats propensity,aipw,0.02500131609266043
 gru,0.5,0,8000,revin + stats propensity,aipw,0.03535487824618222
+gru,0.5,0,8000,revin-denorm + stats propensity,aipw,0.042968342047932706
 gru,0.5,0,8000,true propensity (check),aipw,0.03337975198387397
 gru,1.0,0,8000,no adjustment,difference in means,1.0785506522575383
 gru,1.0,0,8000,global,plug-in,0.06372898527090964
@@ -30,10 +36,13 @@ gru,1.0,0,8000,instance,plug-in,0.47013896047882947
 gru,1.0,0,8000,instance,aipw,0.4627616327216753
 gru,1.0,0,8000,revin,plug-in,-0.0175589667754788
 gru,1.0,0,8000,revin,aipw,0.023317332755490028
+gru,1.0,0,8000,revin-denorm,plug-in,0.06560000880932731
+gru,1.0,0,8000,revin-denorm,aipw,0.03010734137040119
 gru,1.0,0,8000,instance+stats,plug-in,0.06457817740419503
 gru,1.0,0,8000,instance+stats,aipw,0.0724377766403887
 gru,1.0,0,8000,instance + stats propensity,aipw,0.06206465721046439
 gru,1.0,0,8000,revin + stats propensity,aipw,0.07363969543364163
+gru,1.0,0,8000,revin-denorm + stats propensity,aipw,0.07085110509273546
 gru,1.0,0,8000,true propensity (check),aipw,0.06727349995748583
 gru,0.0,1,8000,no adjustment,difference in means,0.16408346828691672
 gru,0.0,1,8000,global,plug-in,-0.008715420096101184
@@ -42,10 +51,13 @@ gru,0.0,1,8000,instance,plug-in,-0.012151089312530672
 gru,0.0,1,8000,instance,aipw,-0.009769786133666886
 gru,0.0,1,8000,revin,plug-in,0.013487361283788968
 gru,0.0,1,8000,revin,aipw,-0.0227033931053697
+gru,0.0,1,8000,revin-denorm,plug-in,-0.021544460673289356
+gru,0.0,1,8000,revin-denorm,aipw,-0.01978031302534261
 gru,0.0,1,8000,instance+stats,plug-in,0.007465389809988232
 gru,0.0,1,8000,instance+stats,aipw,-0.01810909564051516
 gru,0.0,1,8000,instance + stats propensity,aipw,-0.002937373518608788
 gru,0.0,1,8000,revin + stats propensity,aipw,-0.022584573547508258
+gru,0.0,1,8000,revin-denorm + stats propensity,aipw,-0.019384131331291604
 gru,0.0,1,8000,true propensity (check),aipw,-0.020469124012127082
 gru,0.5,1,8000,no adjustment,difference in means,0.6615898625800303
 gru,0.5,1,8000,global,plug-in,-0.016991303907638505
@@ -54,10 +66,13 @@ gru,0.5,1,8000,instance,plug-in,0.19758115057114378
 gru,0.5,1,8000,instance,aipw,0.16802437060029396
 gru,0.5,1,8000,revin,plug-in,-0.02010141624324202
 gru,0.5,1,8000,revin,aipw,-0.054928287141587095
+gru,0.5,1,8000,revin-denorm,plug-in,-0.0370464775477784
+gru,0.5,1,8000,revin-denorm,aipw,-0.05561008217943805
 gru,0.5,1,8000,instance+stats,plug-in,0.008054892538164715
 gru,0.5,1,8000,instance+stats,aipw,-0.02797394421109639
 gru,0.5,1,8000,instance + stats propensity,aipw,0.024161817155449378
 gru,0.5,1,8000,revin + stats propensity,aipw,-0.03820183693062473
+gru,0.5,1,8000,revin-denorm + stats propensity,aipw,-0.035937777367375245
 gru,0.5,1,8000,true propensity (check),aipw,-0.027863798296493714
 gru,1.0,1,8000,no adjustment,difference in means,1.031186802209164
 gru,1.0,1,8000,global,plug-in,-0.012483834740771693
@@ -66,10 +81,13 @@ gru,1.0,1,8000,instance,plug-in,0.394496348658319
 gru,1.0,1,8000,instance,aipw,0.336177140878336
 gru,1.0,1,8000,revin,plug-in,-0.04335239120948267
 gru,1.0,1,8000,revin,aipw,-0.08002178983431431
+gru,1.0,1,8000,revin-denorm,plug-in,-0.06125065300584073
+gru,1.0,1,8000,revin-denorm,aipw,-0.08445157776688116
 gru,1.0,1,8000,instance+stats,plug-in,-0.005130048465094961
 gru,1.0,1,8000,instance+stats,aipw,-0.031753481197780736
 gru,1.0,1,8000,instance + stats propensity,aipw,-0.037032844945919935
 gru,1.0,1,8000,revin + stats propensity,aipw,-0.02747913669580232
+gru,1.0,1,8000,revin-denorm + stats propensity,aipw,-0.025205085656805182
 gru,1.0,1,8000,true propensity (check),aipw,-0.031817599664301754
 gru,0.0,2,8000,no adjustment,difference in means,0.2036775575049014
 gru,0.0,2,8000,global,plug-in,0.014408928728072978
@@ -78,10 +96,13 @@ gru,0.0,2,8000,instance,plug-in,0.043098588576681696
 gru,0.0,2,8000,instance,aipw,0.04363778986472078
 gru,0.0,2,8000,revin,plug-in,0.017578672286658076
 gru,0.0,2,8000,revin,aipw,0.0059083511642852304
+gru,0.0,2,8000,revin-denorm,plug-in,-0.01720627950030118
+gru,0.0,2,8000,revin-denorm,aipw,0.009985050335450718
 gru,0.0,2,8000,instance+stats,plug-in,0.0032201189226952753
 gru,0.0,2,8000,instance+stats,aipw,0.00602669740252626
 gru,0.0,2,8000,instance + stats propensity,aipw,0.034443926967781674
 gru,0.0,2,8000,revin + stats propensity,aipw,0.008534930081693648
+gru,0.0,2,8000,revin-denorm + stats propensity,aipw,0.012583980985345744
 gru,0.0,2,8000,true propensity (check),aipw,0.0015648159143826224
 gru,0.5,2,8000,no adjustment,difference in means,0.7260893184474191
 gru,0.5,2,8000,global,plug-in,0.053394726649543756
@@ -90,10 +111,13 @@ gru,0.5,2,8000,instance,plug-in,0.31715678112960927
 gru,0.5,2,8000,instance,aipw,0.2974754521401745
 gru,0.5,2,8000,revin,plug-in,0.03954224870050427
 gru,0.5,2,8000,revin,aipw,0.0028707598292661007
+gru,0.5,2,8000,revin-denorm,plug-in,0.004995060378793742
+gru,0.5,2,8000,revin-denorm,aipw,0.0060458506298027015
 gru,0.5,2,8000,instance+stats,plug-in,0.03235988364900616
 gru,0.5,2,8000,instance+stats,aipw,0.029468689824998284
 gru,0.5,2,8000,instance + stats propensity,aipw,0.05103902414193551
 gru,0.5,2,8000,revin + stats propensity,aipw,0.029206393920866602
+gru,0.5,2,8000,revin-denorm + stats propensity,aipw,0.03188714445968435
 gru,0.5,2,8000,true propensity (check),aipw,0.029890365590391793
 gru,1.0,2,8000,no adjustment,difference in means,1.0678727652673237
 gru,1.0,2,8000,global,plug-in,0.01229144762182216
@@ -102,10 +126,13 @@ gru,1.0,2,8000,instance,plug-in,0.5101321551651168
 gru,1.0,2,8000,instance,aipw,0.5015854401774005
 gru,1.0,2,8000,revin,plug-in,-0.013569151728149986
 gru,1.0,2,8000,revin,aipw,-0.03752983370747115
+gru,1.0,2,8000,revin-denorm,plug-in,-0.030472734663488432
+gru,1.0,2,8000,revin-denorm,aipw,-0.035292035101616104
 gru,1.0,2,8000,instance+stats,plug-in,-0.008186416377427813
 gru,1.0,2,8000,instance+stats,aipw,0.004913334457922081
 gru,1.0,2,8000,instance + stats propensity,aipw,0.026237098744209153
 gru,1.0,2,8000,revin + stats propensity,aipw,0.0021210920662390054
+gru,1.0,2,8000,revin-denorm + stats propensity,aipw,0.0017725941797509248
 gru,1.0,2,8000,true propensity (check),aipw,0.006340733428504497
 gru,0.0,3,8000,no adjustment,difference in means,0.1805847665258275
 gru,0.0,3,8000,global,plug-in,-0.018944716406781303
@@ -114,10 +141,13 @@ gru,0.0,3,8000,instance,plug-in,-0.02454486511328685
 gru,0.0,3,8000,instance,aipw,-0.007327847962553008
 gru,0.0,3,8000,revin,plug-in,0.028228018485042944
 gru,0.0,3,8000,revin,aipw,0.0098108758170172
+gru,0.0,3,8000,revin-denorm,plug-in,-0.023680430098012628
+gru,0.0,3,8000,revin-denorm,aipw,0.008374868838765759
 gru,0.0,3,8000,instance+stats,plug-in,0.011694433064644322
 gru,0.0,3,8000,instance+stats,aipw,0.010668490088570765
 gru,0.0,3,8000,instance + stats propensity,aipw,0.002739233670164515
 gru,0.0,3,8000,revin + stats propensity,aipw,0.007888684628632514
+gru,0.0,3,8000,revin-denorm + stats propensity,aipw,0.004174223517454029
 gru,0.0,3,8000,true propensity (check),aipw,0.009195676076904635
 gru,0.5,3,8000,no adjustment,difference in means,0.6530037003704559
 gru,0.5,3,8000,global,plug-in,-0.03905438873665626
@@ -126,10 +156,13 @@ gru,0.5,3,8000,instance,plug-in,0.20381367352461155
 gru,0.5,3,8000,instance,aipw,0.2058091469761163
 gru,0.5,3,8000,revin,plug-in,-0.045688377346405545
 gru,0.5,3,8000,revin,aipw,-0.019567614163311015
+gru,0.5,3,8000,revin-denorm,plug-in,-0.010308843364750492
+gru,0.5,3,8000,revin-denorm,aipw,-0.021600234098669152
 gru,0.5,3,8000,instance+stats,plug-in,-0.009565787540548237
 gru,0.5,3,8000,instance+stats,aipw,-0.012327549533523857
 gru,0.5,3,8000,instance + stats propensity,aipw,-0.02283451552362689
 gru,0.5,3,8000,revin + stats propensity,aipw,-0.009670527695652104
+gru,0.5,3,8000,revin-denorm + stats propensity,aipw,-0.009477417656459236
 gru,0.5,3,8000,true propensity (check),aipw,-0.01391167081474523
 gru,1.0,3,8000,no adjustment,difference in means,1.0250107539846456
 gru,1.0,3,8000,global,plug-in,-0.038512252777480716
@@ -138,10 +171,13 @@ gru,1.0,3,8000,instance,plug-in,0.3933662535166588
 gru,1.0,3,8000,instance,aipw,0.3840449826419395
 gru,1.0,3,8000,revin,plug-in,-0.045824210444186664
 gru,1.0,3,8000,revin,aipw,-0.04322951917032691
+gru,1.0,3,8000,revin-denorm,plug-in,-0.046346717511109914
+gru,1.0,3,8000,revin-denorm,aipw,-0.04069534081871398
 gru,1.0,3,8000,instance+stats,plug-in,-0.03586669159095199
 gru,1.0,3,8000,instance+stats,aipw,-0.038061827855029096
 gru,1.0,3,8000,instance + stats propensity,aipw,-0.07334736175992304
 gru,1.0,3,8000,revin + stats propensity,aipw,-0.029278231382725672
+gru,1.0,3,8000,revin-denorm + stats propensity,aipw,-0.02677327276962707
 gru,1.0,3,8000,true propensity (check),aipw,-0.04044784480060387
 gru,0.0,4,8000,no adjustment,difference in means,0.16442593454245918
 gru,0.0,4,8000,global,plug-in,-0.04564980667503146
@@ -150,10 +186,13 @@ gru,0.0,4,8000,instance,plug-in,-0.04751998356084622
 gru,0.0,4,8000,instance,aipw,-0.016562438276729652
 gru,0.0,4,8000,revin,plug-in,0.009150275337712871
 gru,0.0,4,8000,revin,aipw,-0.018973586622217653
+gru,0.0,4,8000,revin-denorm,plug-in,-0.05851174491528072
+gru,0.0,4,8000,revin-denorm,aipw,-0.01768786305248196
 gru,0.0,4,8000,instance+stats,plug-in,-0.03661456188906534
 gru,0.0,4,8000,instance+stats,aipw,-0.013689525386906293
 gru,0.0,4,8000,instance + stats propensity,aipw,-0.03442230743123309
 gru,0.0,4,8000,revin + stats propensity,aipw,-0.016286299104351448
+gru,0.0,4,8000,revin-denorm + stats propensity,aipw,-0.01669533353143615
 gru,0.0,4,8000,true propensity (check),aipw,-0.0162601808581187
 gru,0.5,4,8000,no adjustment,difference in means,0.6454025972484603
 gru,0.5,4,8000,global,plug-in,-0.05789847427150652
@@ -162,10 +201,13 @@ gru,0.5,4,8000,instance,plug-in,0.14786414435503692
 gru,0.5,4,8000,instance,aipw,0.18959921721876793
 gru,0.5,4,8000,revin,plug-in,-0.028983648680026203
 gru,0.5,4,8000,revin,aipw,-0.060163245605038496
+gru,0.5,4,8000,revin-denorm,plug-in,-0.07579855078831456
+gru,0.5,4,8000,revin-denorm,aipw,-0.06515032909043081
 gru,0.5,4,8000,instance+stats,plug-in,-0.05976170401798603
 gru,0.5,4,8000,instance+stats,aipw,-0.03467961880177822
 gru,0.5,4,8000,instance + stats propensity,aipw,-0.04980581755334401
 gru,0.5,4,8000,revin + stats propensity,aipw,-0.03914093524726586
+gru,0.5,4,8000,revin-denorm + stats propensity,aipw,-0.03577659466648794
 gru,0.5,4,8000,true propensity (check),aipw,-0.040231258201484627
 gru,1.0,4,8000,no adjustment,difference in means,1.0337687005962415
 gru,1.0,4,8000,global,plug-in,-0.020038735654588913
@@ -174,8 +216,11 @@ gru,1.0,4,8000,instance,plug-in,0.40256606463164973
 gru,1.0,4,8000,instance,aipw,0.42047628204249393
 gru,1.0,4,8000,revin,plug-in,-0.060392145721180485
 gru,1.0,4,8000,revin,aipw,-0.05993572581666723
+gru,1.0,4,8000,revin-denorm,plug-in,-0.11116789155094405
+gru,1.0,4,8000,revin-denorm,aipw,-0.07134061277593426
 gru,1.0,4,8000,instance+stats,plug-in,-0.0419851025583505
 gru,1.0,4,8000,instance+stats,aipw,-0.02409476388973808
 gru,1.0,4,8000,instance + stats propensity,aipw,-0.015511621810791326
 gru,1.0,4,8000,revin + stats propensity,aipw,-0.022484189314039893
+gru,1.0,4,8000,revin-denorm + stats propensity,aipw,-0.02136379972693772
 gru,1.0,4,8000,true propensity (check),aipw,-0.026937458181188617

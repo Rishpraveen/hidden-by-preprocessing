@@ -10,7 +10,7 @@ from scipy import stats
 
 from .theory import predicted_bias
 
-COL = {"global": "#4477AA", "instance": "#CC3311", "revin": "#CC3311", "instance+stats": "#228833"}
+COL = {"global": "#4477AA", "instance": "#CC3311", "revin": "#CC3311", "revin-denorm": "#EE7733", "instance+stats": "#228833"}
 
 
 def ci(v):
@@ -19,8 +19,18 @@ def ci(v):
 
 
 def load(exp):
-    fs = sorted(glob.glob(f"results/{exp}_*.csv"))
-    return pd.concat(map(pd.read_csv, fs)) if fs else None
+    """All result files of a study. The *_denorm reruns repeat arms of the main run, so only their new arms are kept."""
+    fs = [f for f in sorted(glob.glob(f"results/{exp}_*.csv")) if not f.endswith("_control.csv")]
+    if not fs:
+        return None
+    ds = []
+    for f in fs:
+        d = pd.read_csv(f)
+        ds.append(d[d.arm.str.startswith("revin-denorm")] if f.endswith("_denorm.csv") else d)
+    d = pd.concat(ds, ignore_index=True)
+    key = [k for k in ("encoder", "backbone", "outcome", "beta", "gamma", "n", "seed", "arm", "estimator") if k in d]
+    assert not d.duplicated(key).any(), f"{exp}: a configuration appears twice"
+    return d
 
 
 def main():
@@ -28,9 +38,10 @@ def main():
     c = load("controlled")
     if c is not None:
         # Recomputed here so older CSVs pick up the estimator-specific formula.
-        key = ["gamma", "beta", "outcome", "estimator"]
+        c["loss"] = np.where(c.arm == "revin-denorm", "denorm", "normalised")
+        key = ["gamma", "beta", "outcome", "estimator", "loss"]
         pred = {k: predicted_bias(*k) for k in c[key].drop_duplicates().itertuples(index=False, name=None)}
-        c["predicted"] = [pred[k] if arm in ("instance", "revin") else 0.0
+        c["predicted"] = [pred[k] if arm in ("instance", "revin", "revin-denorm") else 0.0
                           for *k, arm in c[key + ["arm"]].itertuples(index=False, name=None) for k in [tuple(k)]]
         t = c.groupby(["outcome", "backbone", "beta", "gamma", "estimator", "arm"]).agg(
             predicted=("predicted", "first"), bias=("bias", "mean"), ci95=("bias", ci), seeds=("bias", "size")).round(3)
@@ -40,10 +51,10 @@ def main():
         fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
         for x, out in zip(ax, ("exogenous", "next")):
             d = q[(q.outcome == out) & (q.backbone == "gru") & (q.estimator == "plug-in")]
-            for arm, g in d.groupby("arm"):
+            for arm, g in d[d.arm.isin(COL)].groupby("arm"):
                 s = g.groupby("gamma").bias.agg(["mean", ci])
                 x.errorbar(s.index, s["mean"], s["ci"], marker="o", ls="none", color=COL[arm], label=arm, capsize=3)
-                if arm in ("instance", "revin"):
+                if arm in ("instance", "revin", "revin-denorm"):
                     x.plot(s.index, g.groupby("gamma").predicted.first(), color=COL[arm], lw=1, label="predicted")
             x.axhline(0, color="0.6", lw=.8)
             x.set(title={"exogenous": "Separate outcome (z-score)", "next": "Next value (RevIN)"}[out],
@@ -60,10 +71,10 @@ def main():
         print(t.to_string())
         fig, ax = plt.subplots(1, u.backbone.nunique(), figsize=(9, 3.6), sharey=True, squeeze=False)
         for x, (b, d) in zip(ax[0], u.groupby("backbone")):
-            for arm, h in d.groupby("arm"):
+            for arm, h in d[d.arm.isin(COL)].groupby("arm"):
                 s = h.groupby("gamma").rmse_effect.agg(["mean", ci])
                 x.errorbar(s.index, s["mean"], s["ci"], marker="o", capsize=3, color=COL[arm], label=arm,
-                           ls="--" if arm == "revin" else "-")
+                           ls="--" if arm.startswith("revin") else "-")
             x.set(title=b, xlabel="confounding strength", ylabel="effect RMSE (% of max volume)")
             x.legend(frameon=False, fontsize=8)
         fig.tight_layout(); fig.savefig("results/fig_tumour.png", dpi=180)
