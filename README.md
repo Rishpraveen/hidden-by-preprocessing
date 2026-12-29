@@ -90,7 +90,7 @@ The bias is the product β × Δ, so both links must exist. In the example above
 
 | Situation | Window z-score | RevIN |
 |---|---|---|
-| Level drives treatment and outcome | Biased by β × Δ | Biased, unless the last row applies |
+| Level drives treatment and outcome | Biased by β × Δ | Biased, unless the last row applies |
 | Neither level nor scale drives treatment, for example in a randomised trial | No bias | Can still misstate the effect if it does not scale with the window SD |
 | Neither level nor scale affects the outcome | No bias | Not safe in general, because RevIN adds the level back to its prediction |
 | Outcome moves one-for-one with level, *and* the effect is proportional to the window SD | Biased if level drives treatment | No bias |
