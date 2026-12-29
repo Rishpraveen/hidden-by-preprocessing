@@ -159,3 +159,9 @@ def test_revin_loss_scale_and_nonproportional_effect():
     r = 0.5 * z + a / s                                    # additive effect of exactly 1, randomised
     assert abs(contrast(r, a, np.ones(n)) - np.exp(0.25)) < 0.02
     assert abs(contrast(r, a, s ** 2) - np.exp(-0.25)) < 0.02
+
+
+def test_load_skips_files_of_other_analyses():
+    from normcausal.analyse import load
+    d = load("x5")                                          # results/x5_placebo.csv has other columns and no arms
+    assert set(d.encoder) == {"gru", "chronos"} and d.arm.notna().all()

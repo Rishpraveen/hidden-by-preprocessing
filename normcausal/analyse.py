@@ -19,8 +19,9 @@ def ci(v):
 
 
 def load(exp):
-    """All result files of a study. The *_denorm reruns repeat arms of the main run, so only their new arms are kept."""
-    fs = [f for f in sorted(glob.glob(f"results/{exp}_*.csv")) if not f.endswith("_control.csv")]
+    """All result files of a study. The *_denorm reruns repeat arms of the main run, so only their new arms are kept.
+    The *_control and *_placebo files hold other analyses with their own columns, so they are left out."""
+    fs = [f for f in sorted(glob.glob(f"results/{exp}_*.csv")) if not f.endswith(("_control.csv", "_placebo.csv"))]
     if not fs:
         return None
     ds = []
