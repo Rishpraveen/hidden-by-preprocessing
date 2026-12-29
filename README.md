@@ -17,6 +17,10 @@ This repository holds the theory, the experiments and the draft paper: how large
 
 Take two price histories and z-score each one by its own mean and standard deviation (SD):
 
+```text
+z = (value − window mean) / window SD
+```
+
 | Raw window | Mean | SD | After z-scoring |
 |---|---|---|---|
 | 100, 100, 101 | 100.33 | 0.47 | −0.707, −0.707, 1.414 |
@@ -71,19 +75,22 @@ The third line is the [placebo check](#check-for-it-the-placebo): it finds the p
 
 ## Why the bias appears
 
-Suppose the outcome depends on the shape of the window, the treatment and the level, where the treatment adds $\tau$ and one SD of level adds $\beta$.
+Suppose the outcome depends on the shape of the window, the treatment and the level, where the treatment adds τ and one SD of level adds β.
 An estimator that sees only the normalised window converges to
 
-$$\tau + \beta\Delta$$
+```text
+estimated effect = τ + β × Δ
+```
 
-- $\beta$ is how strongly level affects the outcome.
-- $\Delta$ is how much higher the level is for treated than for untreated units *with the same normalised window*, on average.
+- **τ** (tau) is the true effect of the treatment.
+- **β** (beta) is how strongly level affects the outcome: the change in outcome for one SD of level.
+- **Δ** (delta) is how much higher the level is, in SDs, for treated than for untreated units *with the same normalised window*, on average.
 
-The bias is the product of the two, so both links must exist. In the example above, $\beta = 1$ and the theory gives $\Delta = 0.83$, which predicts 1.83.
+The bias is the product β × Δ, so both links must exist. In the example above, τ = 1, β = 1 and the theory gives Δ = 0.83, which predicts 1 + 1 × 0.83 = 1.83.
 
 | Situation | Window z-score | RevIN |
 |---|---|---|
-| Level drives treatment and outcome | Biased by $\beta\Delta$ | Biased, unless the last row applies |
+| Level drives treatment and outcome | Biased by β × Δ | Biased, unless the last row applies |
 | Neither level nor scale drives treatment, for example in a randomised trial | No bias | Can still misstate the effect if it does not scale with the window SD |
 | Neither level nor scale affects the outcome | No bias | Not safe in general, because RevIN adds the level back to its prediction |
 | Outcome moves one-for-one with level, *and* the effect is proportional to the window SD | Biased if level drives treatment | No bias |
@@ -111,7 +118,7 @@ Error in the estimated average effect, with a normalised window alone and with t
 | Marketing trial (GRU, doubly robust), percentage points | 3.3 | +1.29 | −0.30 |
 | Marketing trial, frozen Chronos-Bolt embeddings (doubly robust) | 3.3 | +2.64 | +0.05 |
 
-The simulated and induced studies are means over seeds (five, or ten for the frozen marketing-trial run) at confounding strength $\gamma = 1$, or 8 on the tumour benchmark's own scale. The unemployment rows are single estimates on real data. Rows are plug-in or regression estimates unless marked. Intervals and all other settings are in the paper and in `results/`.
+The simulated and induced studies are means over seeds (five, or ten for the frozen marketing-trial run) at confounding strength γ = 1, or 8 on the tumour benchmark's own scale. The unemployment rows are single estimates on real data. Rows are plug-in or regression estimates unless marked. Intervals and all other settings are in the paper and in `results/`.
 
 ![Measured and predicted bias in the controlled simulator](results/fig_controlled.png)
 
@@ -288,7 +295,11 @@ cd paper && tectonic main.tex
 | **Plug-in** | Predict the outcome with and without treatment, and average the difference |
 | **AIPW, doubly robust** | Combines an outcome model with a propensity model; right if either one is right |
 | **Frozen embedding** | The output of a pretrained model that is used as it is, without retraining |
-| $\gamma$ | Strength of the link from level to treatment in the simulations |
+| **Tumour growth** | A tumour is an abnormal lump of cells that can keep growing. Here it is simulated, not patient data. Each simulated patient has a tumour volume that changes daily, larger tumours are more likely to be treated (chemotherapy, radiotherapy or both), and the outcome is the next day's volume. Tumour size is therefore the level, and a confounder |
+| **τ** (tau) | The true effect of the treatment |
+| **β** (beta) | Strength of the link from level to outcome: the change in outcome for one SD of level |
+| **Δ** (delta) | Average gap in level, in SDs, between treated and untreated units with the same normalised window |
+| **γ** (gamma) | Strength of the link from level to treatment in the simulations |
 
 ## Credits
 
