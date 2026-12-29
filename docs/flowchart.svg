@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="27" text-anchor="middle">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2311a"/></marker>
+  </defs>
+  <rect width="720" height="560" fill="#ffffff"/>
+  <g fill="none" stroke="#334155" stroke-width="3.5">
+    <path d="M222 70H496" marker-end="url(#a)"/>
+    <path d="M280 238L160 112" marker-end="url(#a)"/>
+    <path d="M440 238L560 112" marker-end="url(#a)"/>
+    <path d="M250 490H338" marker-end="url(#a)"/>
+  </g>
+  <path d="M400 312V446" fill="none" stroke="#c2311a" stroke-width="3.5" stroke-dasharray="11 9" marker-end="url(#r)"/>
+  <path d="M388 360l24 24m0 -24l-24 24" stroke="#c2311a" stroke-width="4.5" fill="none"/>
+  <g stroke-width="2.5">
+    <rect x="22" y="32" width="200" height="76" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="498" y="32" width="200" height="76" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="212" y="238" width="296" height="74" rx="12" fill="#fde8e3" stroke="#c2311a"/>
+    <rect x="22" y="450" width="228" height="80" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="342" y="450" width="356" height="80" rx="12" fill="#e0edfb" stroke="#2563a8"/>
+  </g>
+  <g fill="#0f172a" font-weight="600">
+    <text x="122" y="80">Treatment</text>
+    <text x="598" y="80">Outcome</text>
+    <text x="360" y="285">Level of the series</text>
+    <text x="136" y="483">Shape of</text>
+    <text x="136" y="515">the series</text>
+    <text x="520" y="500">What the model sees</text>
+  </g>
+  <text x="358" y="52" font-size="24" fill="#334155">effect we want</text>
+  <g font-size="24" fill="#c2311a" text-anchor="start">
+    <text x="428" y="366">removed by</text>
+    <text x="428" y="396">normalisation</text>
+  </g>
+</svg>

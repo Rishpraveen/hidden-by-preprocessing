@@ -29,14 +29,7 @@ z = (value − window mean) / window SD
 A 1% rise and a 100% rise are now the same input. For forecasting this is often useful, because the model can focus on shape.
 For causal questions it can be a problem, because decisions often depend on level: doctors treat large tumours, and shops discount slow products.
 
-```mermaid
-flowchart LR
-    L["Level of the series"] --> A["Treatment"]
-    L --> Y["Outcome"]
-    A -->|"effect we want"| Y
-    L -. "removed by normalisation" .-> M["What the model sees"]
-    S["Shape of the series"] --> M
-```
+![Flowchart: the level of the series affects both treatment and outcome, and treatment affects outcome, which is the effect we want. The model sees only the shape of the series, because normalisation removes the level.](docs/flowchart.png)
 
 To estimate the effect of treatment, the model has to compare treated and untreated units *at the same level*. After normalisation it cannot.
 
@@ -178,6 +171,7 @@ normcausal/            the package: one module per study
   analyse.py  paper_tables.py  fm_summary.py  tables and figures from results/
 results/               saved CSV output, tables and figures
 paper/                 LaTeX source, PDF, generated tables, literature search, X5 data notes
+docs/                  flowchart used in this README
 explore/               side studies (see above) and an automated critical review of an earlier draft
 tests/                 checks of the simulators, estimators and formulas
 ```
@@ -259,8 +253,6 @@ python -m normcausal.analyse                     # summary tables and figures fr
 python -m normcausal.paper_tables                # LaTeX tables, so no number is copied by hand
 cd paper && tectonic main.tex
 ```
-
-> **Known issue:** `paper_tables` currently stops at the marketing-trial table with "a configuration appears twice", because it also picks up `results/x5_placebo.csv`. Until this is fixed, move that file out of `results/` while the command runs, then move it back.
 
 ## Data (not included)
 
